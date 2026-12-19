@@ -3,23 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VELVET by Hot Didi — After-Dark Desire, Stories &amp; Chemistry</title>
+  <title>VELVET — Hot Didi &amp; Sexy Lady | After-Dark Lounge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070306;
-      --bg-elevated: #12080d;
-      --panel: rgba(255, 255, 255, 0.035);
-      --border: rgba(212, 175, 55, 0.22);
-      --crimson-border: rgba(224, 36, 86, 0.34);
-      --wine: #8f1430;
-      --crimson: #d91f4d;
-      --rose: #ff4f7b;
-      --gold: #d9b66b;
-      --text: #faf3f2;
-      --muted: #bfa9ae;
+      --bg: #050204;
+      --bg-elevated: #11060b;
+      --glass: rgba(255, 255, 255, 0.035);
+      --border: rgba(217, 182, 107, 0.22);
+      --neon-border: rgba(255, 45, 105, 0.36);
+      --wine: #7d0f2b;
+      --crimson: #d81b4f;
+      --rose: #ff3f77;
+      --soft-pink: #ff8fb1;
+      --gold: #e0bd74;
+      --text: #fcf4f5;
+      --muted: #c2aab0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,14 +29,25 @@
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 82% 8%, rgba(217, 31, 77, 0.24), transparent 38%),
-        radial-gradient(circle at 12% 35%, rgba(143, 20, 48, 0.22), transparent 36%),
-        radial-gradient(circle at 50% 90%, rgba(217, 182, 107, 0.08), transparent 42%),
+        radial-gradient(circle at 84% 6%, rgba(216, 27, 79, 0.28), transparent 36%),
+        radial-gradient(circle at 12% 30%, rgba(125, 15, 43, 0.26), transparent 34%),
+        radial-gradient(circle at 52% 88%, rgba(224, 189, 116, 0.09), transparent 40%),
         var(--bg);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.03;
+      background-image: radial-gradient(#ffffff 0.7px, transparent 0.7px);
+      background-size: 18px 18px;
     }
 
     h1, h2, h3, .logo {
@@ -45,32 +57,32 @@
     a { color: inherit; text-decoration: none; }
 
     /* Ambient floating glow */
-    .ambient-orb {
+    .orb {
       position: fixed;
-      width: 460px;
-      height: 460px;
+      width: 500px;
+      height: 500px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(217, 31, 77, 0.16), transparent 68%);
-      filter: blur(40px);
+      filter: blur(55px);
       pointer-events: none;
       z-index: -1;
-      animation: pulseGlow 9s ease-in-out infinite alternate;
-      top: -120px;
-      right: -120px;
+      background: radial-gradient(circle, rgba(255, 63, 119, 0.2), transparent 68%);
+      top: -150px;
+      right: -130px;
+      animation: floatOrb 8s ease-in-out infinite alternate;
     }
 
-    .ambient-orb.two {
-      background: radial-gradient(circle, rgba(143, 20, 48, 0.18), transparent 70%);
+    .orb.two {
+      background: radial-gradient(circle, rgba(165, 18, 56, 0.22), transparent 70%);
       top: auto;
       right: auto;
-      bottom: -140px;
-      left: -140px;
-      animation-delay: 2.5s;
+      bottom: -170px;
+      left: -150px;
+      animation-delay: 2s;
     }
 
-    @keyframes pulseGlow {
-      from { transform: scale(1) translate(0, 0); opacity: 0.75; }
-      to { transform: scale(1.18) translate(-18px, 16px); opacity: 1; }
+    @keyframes floatOrb {
+      from { transform: scale(1) translate(0, 0); opacity: 0.7; }
+      to { transform: scale(1.16) translate(-22px, 18px); opacity: 1; }
     }
 
     /* Header */
@@ -79,14 +91,14 @@
       top: 0;
       z-index: 60;
       backdrop-filter: blur(18px);
-      background: rgba(7, 3, 6, 0.8);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(5, 2, 4, 0.82);
+      border-bottom: 1px solid rgba(255, 63, 119, 0.14);
     }
 
     .nav {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 15px 24px;
+      padding: 14px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -100,14 +112,14 @@
     }
 
     .logo {
-      font-size: 1.45rem;
+      font-size: 1.48rem;
       letter-spacing: 0.24em;
       color: var(--gold);
       font-weight: 700;
     }
 
     .brand-sub {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--rose);
@@ -116,13 +128,12 @@
 
     .nav-links {
       display: flex;
-      gap: 24px;
-      align-items: center;
-      font-size: 0.9rem;
+      gap: 22px;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { color: #fff; }
 
     /* Buttons */
     .btn {
@@ -133,7 +144,7 @@
       padding: 12px 24px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       cursor: pointer;
       border: none;
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
@@ -142,34 +153,48 @@
     .btn:hover { transform: translateY(-2px); }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--rose), var(--crimson) 55%, var(--wine));
+      background: linear-gradient(135deg, var(--rose), var(--crimson) 54%, var(--wine));
       color: #fff;
-      box-shadow: 0 10px 30px rgba(217, 31, 77, 0.38);
+      box-shadow: 0 10px 30px rgba(216, 27, 79, 0.42);
     }
 
     .btn-primary:hover {
-      box-shadow: 0 14px 36px rgba(255, 79, 123, 0.45);
+      box-shadow: 0 14px 38px rgba(255, 63, 119, 0.52);
     }
 
     .btn-outline {
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.025);
       color: var(--text);
       border: 1px solid var(--border);
     }
 
     .btn-outline:hover {
       border-color: var(--gold);
-      background: rgba(217, 182, 107, 0.08);
+      background: rgba(224, 189, 116, 0.09);
     }
 
-    /* Hero with merged dual photos */
+    .btn-sm {
+      padding: 7px 15px;
+      font-size: 0.8rem;
+    }
+
+    /* Smart Image Fade */
+    img[data-smart] {
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.65s ease, filter 0.35s ease;
+    }
+
+    img[data-smart].loaded { opacity: 1; }
+    img[data-smart].hidden { display: none; }
+
+    /* Hero */
     .hero {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 58px 24px 60px;
+      padding: 54px 22px 46px;
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 44px;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 42px;
       align-items: center;
     }
 
@@ -179,13 +204,13 @@
       gap: 8px;
       padding: 6px 15px;
       border-radius: 999px;
-      border: 1px solid var(--crimson-border);
-      background: rgba(217, 31, 77, 0.12);
-      color: #ffd3df;
-      font-size: 0.75rem;
+      border: 1px solid var(--neon-border);
+      background: rgba(216, 27, 79, 0.14);
+      color: #ffd5e2;
+      font-size: 0.74rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .dot-live {
@@ -193,81 +218,86 @@
       height: 7px;
       border-radius: 50%;
       background: var(--rose);
-      box-shadow: 0 0 10px var(--rose);
+      box-shadow: 0 0 12px var(--rose);
+      animation: blinkDot 1.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes blinkDot {
+      from { opacity: 0.55; }
+      to { opacity: 1; }
     }
 
     .hero h1 {
-      font-size: clamp(2.5rem, 5vw, 4.35rem);
-      line-height: 1.08;
-      margin-bottom: 20px;
+      font-size: clamp(2.55rem, 5vw, 4.4rem);
+      line-height: 1.06;
+      margin-bottom: 18px;
       font-weight: 700;
     }
 
     .hero h1 em {
-      background: linear-gradient(135deg, #ffe0a3, var(--gold) 50%, var(--rose));
+      background: linear-gradient(135deg, #ffe6b3, var(--gold) 44%, var(--rose));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       font-style: italic;
     }
 
-    .hero-copy p {
+    .hero p {
       color: var(--muted);
-      font-size: 1.04rem;
+      font-size: 1.03rem;
       max-width: 530px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .hero-actions {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 28px;
     }
 
-    .hero-metrics {
+    .hero-stats {
       display: flex;
-      gap: 28px;
+      gap: 26px;
       flex-wrap: wrap;
-      padding-top: 20px;
+      padding-top: 18px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .metric strong {
+    .stat strong {
       display: block;
-      font-size: 1.25rem;
-      color: var(--gold);
       font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
     }
 
-    .metric span {
-      font-size: 0.8rem;
+    .stat span {
+      font-size: 0.78rem;
       color: var(--muted);
       letter-spacing: 0.05em;
     }
 
-    /* Merged Duo Portrait Frame */
+    /* Duo Hero Showcase */
     .duo-wrapper {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .duo-stage {
       position: relative;
-      height: 490px;
+      height: 500px;
       border-radius: 28px;
       overflow: hidden;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: #14060b;
-      border: 1px solid rgba(255, 79, 123, 0.34);
+      background: linear-gradient(155deg, #270713, #0b0306);
+      border: 1px solid rgba(255, 63, 119, 0.42);
       box-shadow:
-        0 30px 90px rgba(143, 20, 48, 0.42),
-        0 0 0 1px rgba(217, 182, 107, 0.14) inset;
+        0 32px 95px rgba(155, 16, 52, 0.48),
+        0 0 0 1px rgba(224, 189, 116, 0.14) inset;
     }
 
-    /* Soft seam merge between the two portraits */
     .duo-stage::before {
       content: "";
       position: absolute;
@@ -275,11 +305,10 @@
       z-index: 3;
       pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(7, 3, 6, 0.42) 0%, transparent 18%, transparent 38%, rgba(18, 4, 10, 0.78) 50%, transparent 62%, transparent 82%, rgba(7, 3, 6, 0.42) 100%),
-        linear-gradient(180deg, rgba(7, 3, 6, 0.25) 0%, transparent 25%, rgba(7, 3, 6, 0.32) 66%, rgba(7, 3, 6, 0.94) 100%);
+        linear-gradient(90deg, rgba(5, 2, 4, 0.44) 0%, transparent 18%, transparent 38%, rgba(20, 4, 10, 0.82) 50%, transparent 62%, transparent 82%, rgba(5, 2, 4, 0.44) 100%),
+        linear-gradient(180deg, rgba(5, 2, 4, 0.24) 0%, transparent 25%, rgba(5, 2, 4, 0.34) 66%, rgba(5, 2, 4, 0.96) 100%);
     }
 
-    /* Crimson unifying light wash (merges mismatched backgrounds) */
     .duo-stage::after {
       content: "";
       position: absolute;
@@ -287,82 +316,66 @@
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 22% 28%, rgba(255, 79, 123, 0.32), transparent 55%),
-        radial-gradient(circle at 80% 35%, rgba(184, 24, 62, 0.38), transparent 58%),
-        linear-gradient(135deg, rgba(143, 20, 48, 0.56), rgba(32, 7, 18, 0.45));
+        radial-gradient(circle at 22% 28%, rgba(255, 63, 119, 0.34), transparent 55%),
+        radial-gradient(circle at 80% 35%, rgba(190, 20, 62, 0.42), transparent 58%),
+        linear-gradient(135deg, rgba(145, 18, 48, 0.58), rgba(28, 5, 16, 0.48));
       mix-blend-mode: color;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.35s ease, background 0.35s ease;
     }
 
     .duo-pane {
       position: relative;
       height: 100%;
       overflow: hidden;
+      background: linear-gradient(160deg, #320817, #0c0307);
     }
 
     .duo-pane img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 18%;
-      transform: scale(1.03);
-      filter: contrast(1.12) brightness(0.86) saturate(0.82);
-      transition: transform 0.7s ease, filter 0.35s ease;
+      object-position: 50% 16%;
+      transform: scale(1.04);
+      filter: contrast(1.14) brightness(0.84) saturate(0.8);
     }
 
-    .duo-pane:hover img {
-      transform: scale(1.09);
-    }
+    .duo-pane:hover img.loaded { transform: scale(1.1); }
 
-    /* Mood switcher states */
-    .mood-noir .duo-stage::after,
-    .mood-noir .muse-media::after { opacity: 0.15; }
-    .mood-noir .duo-pane img,
-    .mood-noir .muse-media img {
-      filter: grayscale(100%) contrast(1.22) brightness(0.88);
-    }
-
-    .mood-natural .duo-stage::after,
-    .mood-natural .muse-media::after { opacity: 0; }
-    .mood-natural .duo-pane img,
-    .mood-natural .muse-media img {
-      filter: contrast(1.03) brightness(0.95) saturate(1.02);
-    }
-
-    /* Missing image clean fallback */
-    .img-missing {
+    .pane-fallback {
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
       padding: 18px;
-      background: linear-gradient(160deg, #320917, #12040a);
-      color: #ffd3df;
-      font-size: 0.84rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #ffd3e0;
+      z-index: 1;
     }
 
-    .img-missing::before {
-      content: attr(data-missing-label);
-      position: relative;
-      z-index: 4;
-      border: 1px dashed rgba(255, 79, 123, 0.5);
-      padding: 10px 14px;
+    .pane-fallback span {
+      border: 1px dashed var(--neon-border);
+      padding: 8px 12px;
       border-radius: 12px;
       background: rgba(0, 0, 0, 0.45);
     }
 
+    .has-photo .pane-fallback,
+    .has-photo .slot-fallback { display: none; }
+
     .duo-caption {
       position: absolute;
-      inset: auto 18px 18px 18px;
+      inset: auto 16px 16px 16px;
       z-index: 5;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 12px;
+      gap: 10px;
     }
 
     .duo-label {
-      background: rgba(7, 3, 6, 0.68);
+      background: rgba(5, 2, 4, 0.76);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 8px 13px;
@@ -371,7 +384,7 @@
 
     .duo-label span {
       display: block;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--rose);
@@ -383,48 +396,97 @@
       color: var(--gold);
     }
 
+    /* Mood Switcher */
     .mood-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      padding: 10px 14px;
+      padding: 9px 14px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.09);
     }
 
     .mood-bar small {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
 
-    .mood-btns { display: flex; gap: 6px; }
+    .mood-btns { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .mood-btn {
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .mood-btn.active, .mood-btn:hover {
-      background: rgba(217, 31, 77, 0.24);
-      border-color: var(--crimson-border);
+      background: rgba(216, 27, 79, 0.28);
+      border-color: var(--neon-border);
       color: #fff;
+    }
+
+    /* Lighting Modes */
+    .mood-noir .duo-stage::after,
+    .mood-noir .muse-media::after,
+    .mood-noir .gallery-media::after { opacity: 0.12; }
+    .mood-noir img[data-smart] { filter: grayscale(100%) contrast(1.24) brightness(0.86); }
+
+    .mood-rose .duo-stage::after,
+    .mood-rose .muse-media::after,
+    .mood-rose .gallery-media::after {
+      opacity: 0.85;
+      background: linear-gradient(145deg, rgba(255, 92, 168, 0.38), rgba(74, 14, 52, 0.45));
+    }
+    .mood-rose img[data-smart] { filter: contrast(1.08) brightness(0.9) saturate(1.05); }
+
+    .mood-natural .duo-stage::after,
+    .mood-natural .muse-media::after,
+    .mood-natural .gallery-media::after { opacity: 0; }
+    .mood-natural img[data-smart] { filter: contrast(1.02) brightness(0.96) saturate(1.02); }
+
+    /* Marquee Ticker */
+    .ticker {
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 63, 119, 0.18);
+      border-bottom: 1px solid rgba(255, 63, 119, 0.18);
+      background: rgba(216, 27, 79, 0.08);
+      padding: 12px 0;
+      margin: 12px 0;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 38px;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ffd0df;
+      white-space: nowrap;
+    }
+
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
     }
 
     /* Sections */
     section {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 66px 24px;
+      padding: 62px 22px;
     }
 
     .section-head {
@@ -433,26 +495,189 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 16px;
-      margin-bottom: 32px;
+      margin-bottom: 30px;
     }
 
-    .section-head h2 { font-size: clamp(1.85rem, 3.2vw, 2.5rem); }
-    .section-head p { color: var(--muted); max-width: 520px; font-size: 0.96rem; }
+    .section-head h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
+    .section-head p { color: var(--muted); max-width: 520px; font-size: 0.95rem; }
 
-    /* Dual Muse / Owner Cards */
+    /* Private Lookbook Gallery (6 cards) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: transform 0.26s ease, border-color 0.26s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--rose);
+    }
+
+    .gallery-media {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: linear-gradient(155deg, #320819, #0e0409 70%);
+    }
+
+    .gallery-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 63, 119, 0.3), transparent 55%),
+        linear-gradient(180deg, transparent 42%, rgba(5, 2, 4, 0.92) 100%);
+      transition: opacity 0.35s ease;
+    }
+
+    .gallery-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 16%;
+      filter: contrast(1.1) brightness(0.86) saturate(0.84);
+    }
+
+    .gallery-card:hover .gallery-media img.loaded {
+      transform: scale(1.07);
+    }
+
+    /* Blur applies only while card is unrevealed, so mood filters work normally after peek */
+    .gallery-card.vip-blurred:not(.revealed) .gallery-media img.loaded {
+      filter: blur(11px) brightness(0.68) contrast(1.15);
+      transform: scale(1.12);
+    }
+
+    .slot-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(255, 63, 119, 0.34), transparent 52%),
+        linear-gradient(165deg, #300818, #0e0409);
+      z-index: 1;
+    }
+
+    .slot-silhouette {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 143, 177, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      background: rgba(216, 27, 79, 0.16);
+      box-shadow: 0 0 28px rgba(255, 63, 119, 0.3);
+    }
+
+    .slot-fallback small {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffd3e0;
+      opacity: 0.9;
+    }
+
+    .gallery-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 4;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(5, 2, 4, 0.78);
+      border: 1px solid var(--neon-border);
+      color: #ffd2e0;
+    }
+
+    .gallery-badge.gold {
+      border-color: var(--border);
+      color: var(--gold);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 16px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .gallery-overlay h3 {
+      font-size: 1.18rem;
+      color: #fff;
+    }
+
+    .gallery-overlay p {
+      font-size: 0.8rem;
+      color: #e6ced4;
+    }
+
+    .blur-hint {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .gallery-card.vip-blurred:not(.revealed) .gallery-media.has-photo .blur-hint {
+      display: flex;
+    }
+
+    .blur-hint span {
+      background: rgba(5, 2, 4, 0.8);
+      border: 1px solid var(--neon-border);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    /* Duo Cards */
     .muse-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 22px;
     }
 
     .muse-card {
-      background: linear-gradient(165deg, rgba(143, 20, 48, 0.14), rgba(14, 6, 11, 0.96));
-      border: 1px solid var(--crimson-border);
+      background: linear-gradient(165deg, rgba(125, 15, 43, 0.16), rgba(14, 6, 11, 0.96));
+      border: 1px solid var(--neon-border);
       border-radius: 24px;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 205px 1fr;
+      grid-template-columns: 195px 1fr;
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
@@ -463,9 +688,9 @@
 
     .muse-media {
       position: relative;
-      min-height: 280px;
+      min-height: 270px;
       overflow: hidden;
-      background: #1a070f;
+      background: linear-gradient(160deg, #320817, #0c0307);
     }
 
     .muse-media::after {
@@ -473,7 +698,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: linear-gradient(155deg, rgba(217, 31, 77, 0.42), rgba(7, 3, 6, 0.35));
+      background: linear-gradient(155deg, rgba(216, 27, 79, 0.42), rgba(5, 2, 4, 0.35));
       mix-blend-mode: color;
       transition: opacity 0.35s ease;
     }
@@ -482,15 +707,12 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 18%;
-      filter: contrast(1.08) brightness(0.88) saturate(0.85);
-      transition: transform 0.6s ease, filter 0.35s ease;
+      object-position: 50% 16%;
+      filter: contrast(1.08) brightness(0.86) saturate(0.84);
     }
 
-    .muse-card:hover .muse-media img { transform: scale(1.06); }
-
     .muse-body {
-      padding: 26px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -502,67 +724,187 @@
       width: fit-content;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(217, 182, 107, 0.14);
+      background: rgba(224, 189, 116, 0.14);
       border: 1px solid var(--border);
       color: var(--gold);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
-    .muse-body h3 { font-size: 1.75rem; }
-    .muse-body p { color: var(--muted); font-size: 0.93rem; }
+    .muse-body h3 { font-size: 1.7rem; }
+    .muse-body p { color: var(--muted); font-size: 0.92rem; }
 
     .muse-quote {
       font-family: 'Playfair Display', serif;
       font-style: italic;
-      color: #ffdce5;
-      font-size: 0.98rem;
-      border-left: 2px solid var(--crimson);
+      color: #ffdce7;
+      font-size: 0.96rem;
+      border-left: 2px solid var(--rose);
       padding-left: 12px;
       margin-top: 4px;
     }
 
-    /* Interactive Late-Night Prompt Card */
-    .dare-box {
+    /* 3-Level Heat Meter Generator */
+    .heat-box {
       background:
-        radial-gradient(circle at 90% 20%, rgba(255, 79, 123, 0.2), transparent 42%),
-        linear-gradient(135deg, rgba(143, 20, 48, 0.24), rgba(16, 7, 12, 0.96));
-      border: 1px solid var(--crimson-border);
+        radial-gradient(circle at 90% 15%, rgba(255, 63, 119, 0.22), transparent 44%),
+        linear-gradient(135deg, rgba(125, 15, 43, 0.26), rgba(14, 6, 11, 0.98));
+      border: 1px solid var(--neon-border);
       border-radius: 26px;
-      padding: 36px 32px;
+      padding: 36px 30px;
+      box-shadow: 0 24px 70px rgba(125, 15, 43, 0.24);
+    }
+
+    .heat-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 28px;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .heat-tabs {
+      display: flex;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .dare-text { max-width: 680px; }
-    .dare-text .badge { margin-bottom: 12px; }
-    .dare-text h3 {
-      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
-      font-style: italic;
-      color: #fff6f7;
-      transition: opacity 0.2s ease;
+    .heat-tab {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
+
+    .heat-tab.active, .heat-tab:hover {
+      background: linear-gradient(135deg, var(--rose), var(--crimson));
+      border-color: var(--soft-pink);
+      color: #fff;
+    }
+
+    .heat-meter {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .heat-bar {
+      width: 34px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.25s ease;
+    }
+
+    .heat-bar.on {
+      background: linear-gradient(90deg, var(--gold), var(--rose));
+    }
+
+    .heat-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.32rem, 2.7vw, 1.98rem);
+      line-height: 1.38;
+      color: #fff5f7;
+      min-height: 92px;
+      margin-bottom: 24px;
+      transition: opacity 0.18s ease;
+    }
+
+    .heat-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .heat-meta {
+      margin-left: auto;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Late-Night Poll */
+    .poll-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .poll-card {
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .poll-card h3 {
+      font-size: 1.24rem;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .poll-opt {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(0, 0, 0, 0.34);
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.2s ease;
+    }
+
+    .poll-opt:hover, .poll-opt.selected {
+      border-color: var(--rose);
+    }
+
+    .poll-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(216, 27, 79, 0.42), rgba(255, 63, 119, 0.18));
+      transition: width 0.55s ease;
+      z-index: 0;
+    }
+
+    .poll-opt span { position: relative; z-index: 1; }
+    .poll-pct { color: var(--gold); font-weight: 600; font-size: 0.82rem; }
 
     /* Filters & Stories Grid */
     .filters {
       display: flex;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .filter-btn {
-      padding: 8px 17px;
+      padding: 8px 16px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: transparent;
       color: var(--muted);
       cursor: pointer;
-      font-size: 0.87rem;
+      font-size: 0.84rem;
       transition: all 0.2s ease;
     }
 
@@ -579,7 +921,7 @@
     }
 
     .card {
-      background: var(--panel);
+      background: var(--glass);
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 20px;
       padding: 24px;
@@ -591,8 +933,8 @@
     }
 
     .card:hover {
-      border-color: var(--crimson-border);
-      background: rgba(217, 31, 77, 0.06);
+      border-color: var(--neon-border);
+      background: rgba(216, 27, 79, 0.07);
       transform: translateY(-4px);
     }
 
@@ -600,23 +942,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--gold);
     }
 
     .vip-tag {
-      background: rgba(217, 31, 77, 0.22);
-      border: 1px solid var(--crimson-border);
+      background: rgba(216, 27, 79, 0.24);
+      border: 1px solid var(--neon-border);
       color: #ffd0de;
       padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
     }
 
-    .card h3 { font-size: 1.38rem; margin: 10px 0 8px; }
-    .card p { color: var(--muted); font-size: 0.92rem; }
+    .card h3 { font-size: 1.36rem; margin: 10px 0 8px; }
+    .card p { color: var(--muted); font-size: 0.91rem; }
 
     .card-meta {
       display: flex;
@@ -624,7 +966,7 @@
       align-items: center;
       padding-top: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
@@ -647,19 +989,19 @@
 
     .price-card.featured {
       border-color: var(--rose);
-      background: linear-gradient(165deg, rgba(217, 31, 77, 0.2), var(--bg-elevated) 62%);
-      box-shadow: 0 22px 60px rgba(143, 20, 48, 0.28);
+      background: linear-gradient(165deg, rgba(216, 27, 79, 0.22), var(--bg-elevated) 62%);
+      box-shadow: 0 22px 64px rgba(125, 15, 43, 0.34);
     }
 
     .price { font-size: 2.25rem; font-weight: 700; }
-    .price span { font-size: 0.94rem; font-weight: 400; color: var(--muted); }
+    .price span { font-size: 0.92rem; font-weight: 400; color: var(--muted); }
 
     .features {
       list-style: none;
       display: grid;
       gap: 11px;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.91rem;
     }
 
     .features li::before {
@@ -670,11 +1012,11 @@
     /* Waitlist */
     .waitlist {
       background:
-        radial-gradient(circle at 20% 20%, rgba(255, 79, 123, 0.18), transparent 45%),
-        linear-gradient(135deg, rgba(143, 20, 48, 0.24), rgba(14, 7, 11, 0.98));
+        radial-gradient(circle at 20% 20%, rgba(255, 63, 119, 0.2), transparent 45%),
+        linear-gradient(135deg, rgba(125, 15, 43, 0.26), rgba(14, 7, 11, 0.98));
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 46px 28px;
+      padding: 46px 26px;
       text-align: center;
     }
 
@@ -696,7 +1038,7 @@
       padding: 13px 18px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(0, 0, 0, 0.48);
+      background: rgba(0, 0, 0, 0.5);
       color: var(--text);
       outline: none;
       font-size: 0.95rem;
@@ -706,7 +1048,7 @@
 
     #waitlist-msg {
       margin-top: 14px;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--gold);
       min-height: 22px;
     }
@@ -715,45 +1057,54 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 2, 4, 0.88);
+      background: rgba(4, 1, 3, 0.9);
       backdrop-filter: blur(12px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 100;
+      z-index: 120;
     }
 
     .modal-backdrop.open { display: flex; }
 
-    /* Dim merged backdrop behind age gate */
     #ageGate {
       background:
-        linear-gradient(180deg, rgba(7, 3, 6, 0.72), rgba(7, 3, 6, 0.92)),
+        linear-gradient(180deg, rgba(5, 2, 4, 0.72), rgba(5, 2, 4, 0.94)),
         url('1000048006.jpg') right center / 55% auto no-repeat,
         url('1000048005.jpg') left center / 55% auto no-repeat,
-        #070306;
+        #050204;
     }
 
     .modal {
-      background: rgba(20, 9, 14, 0.95);
-      border: 1px solid var(--crimson-border);
+      background: rgba(20, 8, 13, 0.97);
+      border: 1px solid var(--neon-border);
       border-radius: 24px;
       max-width: 540px;
       width: 100%;
-      padding: 34px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+      padding: 32px;
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.8);
     }
 
     .modal h2, .modal h3 { margin-bottom: 12px; color: var(--gold); }
-    .modal p { color: var(--muted); margin-bottom: 18px; font-size: 0.96rem; }
+    .modal p { color: var(--muted); margin-bottom: 18px; font-size: 0.95rem; }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+      object-position: 50% 18%;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
 
     .locked-teaser {
       padding: 14px 16px;
       border-radius: 14px;
-      border: 1px dashed var(--crimson-border);
-      background: rgba(217, 31, 77, 0.08);
-      color: #ffd3df;
+      border: 1px dashed var(--neon-border);
+      background: rgba(216, 27, 79, 0.1);
+      color: #ffd3e0;
       font-size: 0.88rem;
       margin-bottom: 20px;
     }
@@ -768,10 +1119,10 @@
     /* Footer */
     footer {
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 34px 24px;
+      padding: 34px 22px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .footer-links {
@@ -785,9 +1136,10 @@
     .footer-links a:hover { color: var(--gold); }
 
     @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; padding-top: 38px; }
+      .hero { grid-template-columns: 1fr; padding-top: 34px; }
       .muse-grid { grid-template-columns: 1fr; }
       .duo-stage { height: 420px; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 640px) {
@@ -796,28 +1148,32 @@
       .muse-media { height: 290px; }
       .duo-stage { height: 340px; }
       .duo-caption { flex-direction: column; align-items: flex-start; }
-      .dare-box { padding: 26px 22px; }
+      .heat-box { padding: 24px 20px; }
+      .heat-meta { margin-left: 0; width: 100%; }
+      .gallery-grid { gap: 12px; }
+      .gallery-overlay { padding: 12px; }
+      .gallery-overlay h3 { font-size: 1rem; }
       #ageGate {
         background:
-          linear-gradient(180deg, rgba(7, 3, 6, 0.78), rgba(7, 3, 6, 0.94)),
+          linear-gradient(180deg, rgba(5, 2, 4, 0.78), rgba(5, 2, 4, 0.95)),
           url('1000048006.jpg') center top / cover no-repeat,
-          #070306;
+          #050204;
       }
     }
   </style>
 </head>
-<body class="mood-velvet">
-  <div class="ambient-orb"></div>
-  <div class="ambient-orb two"></div>
+<body class="mood-crimson">
+  <div class="orb"></div>
+  <div class="orb two"></div>
 
-  <!-- 18+ Age Gate Modal -->
+  <!-- 18+ Age Gate -->
   <div class="modal-backdrop" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
     <div class="modal" style="text-align: center;">
-      <span class="badge"><span class="dot-live"></span> 18+ After-Dark Edition</span>
-      <h2 id="ageGateTitle">Enter VELVET by Hot Didi</h2>
+      <span class="badge"><span class="dot-live"></span> 18+ Private Lounge</span>
+      <h2 id="ageGateTitle">Hot Didi &amp; Sexy Lady — VELVET</h2>
       <p>
-        Yeh platform bold romance, late-night tension stories, flirting psychology, aur spicy couple date-night prompts ke liye hai.
-        Yahan koi pornographic ya explicit content nahi hota. Enter karne se pehle confirm karein ki aap 18+ hain.
+        Bold flirting lines, teasing midnight stories, couple dares aur private lookbook drops.
+        Yahan koi pornographic ya explicit content nahi hota. Enter karne ke liye confirm karein ki aap 18+ hain.
       </p>
       <div class="modal-actions" style="justify-content: center;">
         <button class="btn btn-primary" id="ageEnterBtn">I am 18+ — Enter</button>
@@ -826,17 +1182,31 @@
     </div>
   </div>
 
+  <!-- Gallery Lightbox Modal -->
+  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="modal" style="max-width: 500px; text-align: center;">
+      <span class="badge" id="lbBadge">Lookbook</span>
+      <img id="lbImage" class="lightbox-img" alt="Lookbook preview" style="display:none;" />
+      <h3 id="lbTitle">Title</h3>
+      <p id="lbDesc"></p>
+      <div class="modal-actions" style="justify-content: center;">
+        <button class="btn btn-outline" id="closeLbBtn">Close</button>
+        <a href="#pricing" class="btn btn-primary" id="lbUnlockBtn">Unlock VIP Vault</a>
+      </div>
+    </div>
+  </div>
+
   <!-- Story Reader Modal -->
-  <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
     <div class="modal">
       <div class="card-top" style="margin-bottom: 10px;">
         <span id="readerCategory">Category</span>
-        <span id="readerTime">5 min read</span>
+        <span id="readerTime">5 min</span>
       </div>
       <h3 id="readerTitle">Title</h3>
       <p id="readerBody"></p>
-      <div class="locked-teaser" id="readerHook">
-        🔒 Is chapter ka baaki cliffhanger hissa aur audio mood sirf Velvet Pass members ke liye unlocked hai.
+      <div class="locked-teaser">
+        🔒 Is chapter ka next bold twist aur audio mood sirf Velvet Pass members ke liye unlocked hai.
       </div>
       <div class="modal-actions">
         <button class="btn btn-outline" id="closeReaderBtn">Close</button>
@@ -845,16 +1215,16 @@
     </div>
   </div>
 
-  <!-- Plan Checkout Demo Modal -->
-  <div class="modal-backdrop" id="planModal" role="dialog" aria-modal="true">
+  <!-- Plan Demo Modal -->
+  <div class="modal-backdrop" id="planModal" role="dialog" aria-modal="true" aria-labelledby="planTitle">
     <div class="modal">
       <h3 id="planTitle">Velvet Pass</h3>
       <p>
-        Demo checkout preview. Live site par aap yahan Razorpay, Cashfree, ya verified merchant UPI gateway connect karke instant VIP unlock chalu kar sakte hain.
+        Abhi yeh demo checkout preview hai. Live website par verified merchant gateway (jaise Razorpay ya Cashfree) connect karke automated access diya ja sakta hai.
       </p>
       <div class="modal-actions">
         <button class="btn btn-outline" id="closePlanBtn">Close</button>
-        <button class="btn btn-primary" id="confirmPlanBtn">Join Early Access</button>
+        <button class="btn btn-primary" id="confirmPlanBtn">Join Secret List</button>
       </div>
     </div>
   </div>
@@ -864,41 +1234,43 @@
     <nav class="nav">
       <a href="#" class="brand-wrap">
         <span class="logo">VELVET</span>
-        <span class="brand-sub">by Hot Didi</span>
+        <span class="brand-sub">Hot Didi × Sexy Lady</span>
       </a>
       <div class="nav-links">
+        <a href="#lookbook">Lookbook</a>
         <a href="#duo">The Duo</a>
-        <a href="#dare">Tonight's Dare</a>
-        <a href="#library">Collection</a>
-        <a href="#pricing">Membership</a>
+        <a href="#heat">Flirt Meter</a>
+        <a href="#polls">Midnight Poll</a>
+        <a href="#library">Drops</a>
+        <a href="#pricing">VIP Pass</a>
       </div>
-      <a href="#pricing" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.84rem;">Unlock Pass</a>
+      <a href="#pricing" class="btn btn-primary btn-sm">Unlock Pass</a>
     </nav>
   </header>
 
   <main>
-    <!-- Hero Section: Dual-Photo Blended Showcase -->
+    <!-- Hero -->
     <section class="hero">
-      <div class="hero-copy">
-        <span class="badge"><span class="dot-live"></span> Midnight Drops · Non-Explicit</span>
-        <h1>Slow Burn, <em>Bold Desire</em> &amp; Late-Night Chemistry.</h1>
+      <div>
+        <span class="badge"><span class="dot-live"></span> After-Dark Edition · Non-Explicit</span>
+        <h1>Dangerously <em>Teasing</em>, Impossible to Ignore.</h1>
         <p>
-          Raat 12 baje ke baad wala vibe — bold romantic cliffhangers, teasing flirt guides, aur couples ke liye spicy dare decks. Hosted by <strong>Hot Didi</strong>.
+          Raat 12 baje ka mood — cheeky flirt lines, slow-burn cliffhanger stories, bold couple dares aur private lookbook drops. Hosted by <strong>Hot Didi</strong> &amp; <strong>Sexy Lady</strong>.
         </p>
         <div class="hero-actions">
-          <a href="#library" class="btn btn-primary">Explore Tonight's Drops</a>
-          <a href="#duo" class="btn btn-outline">Meet the Duo</a>
+          <a href="#lookbook" class="btn btn-primary">Open Lookbook</a>
+          <a href="#heat" class="btn btn-outline">Try Heat Meter</a>
         </div>
-        <div class="hero-metrics">
-          <div class="metric">
-            <strong>40+</strong>
-            <span>Midnight Chapters</span>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>6 Looks</strong>
+            <span>Private Gallery</span>
           </div>
-          <div class="metric">
-            <strong>60+</strong>
-            <span>Couple Dares &amp; Prompts</span>
+          <div class="stat">
+            <strong>3 Levels</strong>
+            <span>Tease → Midnight</span>
           </div>
-          <div class="metric">
+          <div class="stat">
             <strong>Weekly</strong>
             <span>Friday 10 PM Drops</span>
           </div>
@@ -906,29 +1278,32 @@
       </div>
 
       <div class="duo-wrapper">
-        <div class="duo-stage" id="duoStage">
-          <div class="duo-pane" data-missing-label="Add 1000048005.jpg here">
-            <img src="1000048005.jpg" alt="Velvet Featured Muse" data-fallback />
+        <div class="duo-stage">
+          <div class="duo-pane" data-img-slot>
+            <div class="pane-fallback"><span>Upload 1000048005.jpg</span></div>
+            <img src="1000048005.jpg" alt="Sexy Lady — Featured Muse" data-smart />
           </div>
-          <div class="duo-pane" data-missing-label="Add 1000048006.jpg here">
-            <img src="1000048006.jpg" alt="Hot Didi — Founder and Owner" data-fallback />
+          <div class="duo-pane" data-img-slot>
+            <div class="pane-fallback"><span>Upload 1000048006.jpg</span></div>
+            <img src="1000048006.jpg" alt="Hot Didi — Founder and Owner" data-smart />
           </div>
           <div class="duo-caption">
             <div class="duo-label">
               <span>Featured Muse</span>
-              <strong id="heroMuseName">Velvet Guest</strong>
+              <strong id="heroMuseName">Sexy Lady</strong>
             </div>
-            <div class="duo-label" style="border-color: var(--crimson-border); text-align: right;">
+            <div class="duo-label" style="border-color: var(--neon-border); text-align: right;">
               <span>Founder &amp; Owner</span>
-              <strong>Hot Didi</strong>
+              <strong id="heroOwnerName">Hot Didi</strong>
             </div>
           </div>
         </div>
 
         <div class="mood-bar">
-          <small>Visual Lighting Mood:</small>
+          <small>Filter Mood:</small>
           <div class="mood-btns" id="moodSwitcher">
-            <button class="mood-btn active" data-mood="mood-velvet">Velvet Red</button>
+            <button class="mood-btn active" data-mood="mood-crimson">Crimson</button>
+            <button class="mood-btn" data-mood="mood-rose">Soft Rose</button>
             <button class="mood-btn" data-mood="mood-noir">Noir B&amp;W</button>
             <button class="mood-btn" data-mood="mood-natural">Natural</button>
           </div>
@@ -936,83 +1311,143 @@
       </div>
     </section>
 
-    <!-- Duo Spotlight: Owner & Featured Muse -->
+    <!-- Moving Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>✦ Hot Didi &amp; Sexy Lady</span>
+        <span>✦ Late-Night Flirt Lines</span>
+        <span>✦ Private Lookbook Drops</span>
+        <span>✦ Cheeky Couple Dares</span>
+        <span>✦ Slow-Burn Cliffhangers</span>
+        <span>✦ 18+ Non-Explicit Club</span>
+        <span>✦ Hot Didi &amp; Sexy Lady</span>
+        <span>✦ Late-Night Flirt Lines</span>
+        <span>✦ Private Lookbook Drops</span>
+        <span>✦ Cheeky Couple Dares</span>
+        <span>✦ Slow-Burn Cliffhangers</span>
+        <span>✦ 18+ Non-Explicit Club</span>
+      </div>
+    </div>
+
+    <!-- Private Lookbook Gallery -->
+    <section id="lookbook">
+      <div class="section-head">
+        <div>
+          <h2>Private Lookbook</h2>
+          <p>Tap karke full preview dekhein. Slot 03–06 mein licensed ya consented photos exact filenames (`look3.jpg`–`look6.jpg`) se upload karein.</p>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- Meet the Duo -->
     <section id="duo">
       <div class="section-head">
         <div>
-          <h2>Meet the Faces Behind the Lounge</h2>
-          <p>Dono signatures ko ek hi late-night universe mein milaya gaya hai — confidence, mystery aur bold storytelling.</p>
+          <h2>Meet Hot Didi &amp; Sexy Lady</h2>
+          <p>VELVET ki pehchaan — bold presence, witty confidence aur teasing storytelling.</p>
         </div>
       </div>
 
       <div class="muse-grid">
         <article class="muse-card">
-          <div class="muse-media" data-missing-label="Add 1000048006.jpg">
-            <img src="1000048006.jpg" alt="Hot Didi — Founder & Owner" data-fallback />
+          <div class="muse-media" data-img-slot>
+            <div class="pane-fallback"><span>1000048006.jpg</span></div>
+            <img src="1000048006.jpg" alt="Hot Didi — Founder and Owner" data-smart />
           </div>
           <div class="muse-body">
             <span class="role-pill">Founder &amp; Owner</span>
-            <h3>Hot Didi</h3>
+            <h3 id="cardOwnerName">Hot Didi</h3>
             <p>
-              VELVET ki creator aur main host. Har Friday ki private midnight story drops, chemistry breakdowns aur exclusive audio sessions directly Hot Didi curate karti hain.
+              Har Friday midnight drops, bold story twists aur couple confession challenges directly Hot Didi curate karti hain.
             </p>
-            <div class="muse-quote">"Attraction shor nahi karta — woh eye contact aur pause mein jeeta hai."</div>
+            <div class="muse-quote">"Seedha bolna boring hai — nasha toh adhoori baat aur ek smile mein hota hai."</div>
           </div>
         </article>
 
         <article class="muse-card">
-          <div class="muse-media" data-missing-label="Add 1000048005.jpg">
-            <img src="1000048005.jpg" alt="Velvet Guest Muse" data-fallback />
+          <div class="muse-media" data-img-slot>
+            <div class="pane-fallback"><span>1000048005.jpg</span></div>
+            <img src="1000048005.jpg" alt="Sexy Lady — Featured Muse" data-smart />
           </div>
           <div class="muse-body">
             <span class="role-pill">Featured Muse · Co-Host</span>
-            <h3 id="cardMuseName">Velvet Guest</h3>
+            <h3 id="cardMuseName">Sexy Lady</h3>
             <p>
-              Date-night dare decks, bold texting lines aur couple question cards ki visual Muse. Aap HTML ke ek hi line mein iska naam apni pasand se change kar sakte hain.
+              Late-night flirting lines, cheeky date-night dare decks aur Velvet Lookbook ki bold co-host aur featured face.
             </p>
-            <div class="muse-quote">"Sahi sawaal ek boring shaam ko yaadgaar night mein badal deta hai."</div>
+            <div class="muse-quote">"Ek cheeky sawaal poori raat ka mood seedha switch kar sakta hai."</div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Interactive Spicy Couple Prompt Card -->
-    <section id="dare">
-      <div class="dare-box">
-        <div class="dare-text">
-          <span class="badge">Live Preview · Couple Teaser Card</span>
-          <h3 id="dareOutput">"Aaj raat bina phone ke 10 minute — batao pehli baar mujhe dekhkar tumhare dimaag mein exact kya aaya tha?"</h3>
+    <!-- Interactive 3-Level Flirt / Heat Meter -->
+    <section id="heat">
+      <div class="heat-box">
+        <div class="heat-top">
+          <div class="heat-tabs" id="heatTabs">
+            <button class="heat-tab" data-level="soft">Level 1 · Soft Tease</button>
+            <button class="heat-tab active" data-level="bold">Level 2 · Bold Flirt</button>
+            <button class="heat-tab" data-level="midnight">Level 3 · After Midnight</button>
+          </div>
+          <div class="heat-meter">
+            <span id="heatLabel">Heat: 2/3</span>
+            <div class="heat-bar on" data-bar="1"></div>
+            <div class="heat-bar on" data-bar="2"></div>
+            <div class="heat-bar" data-bar="3"></div>
+          </div>
         </div>
-        <button class="btn btn-primary" id="nextDareBtn">Next Spicy Prompt →</button>
+
+        <div class="heat-quote" id="heatQuote"></div>
+
+        <div class="heat-actions">
+          <button class="btn btn-primary" id="nextHeatBtn">Next Line →</button>
+          <button class="btn btn-outline" id="copyHeatBtn">Copy Line</button>
+          <span class="heat-meta" id="copyStatus">Tap Copy &amp; drop it in their DMs.</span>
+        </div>
       </div>
     </section>
 
-    <!-- Bold Content Library -->
+    <!-- Interactive Midnight Polls -->
+    <section id="polls">
+      <div class="section-head">
+        <div>
+          <h2>Midnight Confession Poll</h2>
+          <p>Apna pick tap karein aur sample community vibe dekhein (demo browser-side vote).</p>
+        </div>
+      </div>
+      <div class="poll-grid" id="pollGrid"></div>
+    </section>
+
+    <!-- Bold Content Drops -->
     <section id="library">
       <div class="section-head">
         <div>
-          <h2>Tonight's Collection</h2>
-          <p>Free teasers aur VIP drops filter karke preview padhein — baaki poora mood Velvet Pass mein unlock hota hai.</p>
+          <h2>Tonight's Drops</h2>
+          <p>Free teasers aur VIP cards filter karke padhein — full episodes Velvet Pass mein unlock hote hain.</p>
         </div>
       </div>
 
       <div class="filters" id="filterBar">
         <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="Stories">Late-Night Stories</button>
-        <button class="filter-btn" data-filter="Flirt">Flirt &amp; Tension</button>
-        <button class="filter-btn" data-filter="Games">Couple Games</button>
-        <button class="filter-btn" data-filter="VIP">VIP Only</button>
+        <button class="filter-btn" data-filter="Stories">Midnight Stories</button>
+        <button class="filter-btn" data-filter="Flirt">Bold Flirt</button>
+        <button class="filter-btn" data-filter="Games">Couple Dares</button>
+        <button class="filter-btn" data-filter="Audio">Audio Moods</button>
+        <button class="filter-btn" data-filter="VIP">VIP Locked</button>
       </div>
 
       <div class="grid" id="cardGrid"></div>
     </section>
 
-    <!-- Pricing / Monetization -->
+    <!-- Pricing -->
     <section id="pricing">
       <div class="section-head">
         <div>
-          <h2>Unlock the Velvet Pass</h2>
-          <p>Simple monthly subscription ya exclusive drop bundle se recurring earning setup.</p>
+          <h2>Membership Plans</h2>
+          <p>Digital products aur monthly pass se recurring monetization structure.</p>
         </div>
       </div>
 
@@ -1023,11 +1458,11 @@
             <div class="price">₹0 <span>/ forever</span></div>
           </div>
           <ul class="features">
-            <li>Weekly free story cliffhangers</li>
-            <li>Sample couple dare questions</li>
-            <li>New release email alerts</li>
+            <li>Public lookbook teasers</li>
+            <li>Heat Meter level 1–3 previews</li>
+            <li>Weekly free cliffhangers</li>
           </ul>
-          <a href="#library" class="btn btn-outline">Read Free Previews</a>
+          <a href="#library" class="btn btn-outline">Start Free</a>
         </div>
 
         <div class="price-card featured">
@@ -1036,10 +1471,10 @@
             <div class="price">₹199 <span>/ month</span></div>
           </div>
           <ul class="features">
-            <li>Hot Didi's all full bold-romance chapters</li>
-            <li>60+ bold couple Truth &amp; Dare card deck</li>
-            <li>Late-night flirting &amp; texting playbook</li>
-            <li>Ad-free midnight reading mode</li>
+            <li>Hot Didi's full-length bold romantic chapters</li>
+            <li>Sexy Lady's 60+ couple Truth &amp; Dare deck</li>
+            <li>100+ copy-paste late-night flirt lines</li>
+            <li>Ad-free midnight dark mode</li>
           </ul>
           <button class="btn btn-primary plan-btn" data-plan="Velvet Pass (₹199/month)">Get Velvet Pass</button>
         </div>
@@ -1051,8 +1486,8 @@
           </div>
           <ul class="features">
             <li>Sab Velvet Pass perks included</li>
-            <li>Early access to Friday private drops</li>
-            <li>Exclusive voice-story audio mood packs</li>
+            <li>Friday private lookbook vault access</li>
+            <li>Voice-story audio mood packs</li>
             <li>Downloadable date-night PDF kits</li>
           </ul>
           <button class="btn btn-outline plan-btn" data-plan="Noir Circle (₹499/month)">Join Noir Circle</button>
@@ -1060,11 +1495,11 @@
       </div>
     </section>
 
-    <!-- Waitlist -->
+    <!-- Secret Waitlist -->
     <section id="waitlist">
       <div class="waitlist">
         <h2>Friday 10 PM Secret Drop</h2>
-        <p>Har Friday raat ek naya teaser, couple prompt aur private invite seedha inbox mein.</p>
+        <p>Ek naya bold teaser, flirt line pack aur private link har Friday raat seedha inbox mein.</p>
         <form class="waitlist-form" id="waitlistForm">
           <input type="email" id="waitlistEmail" placeholder="Enter your email address" required />
           <button type="submit" class="btn btn-primary">Join Secret List</button>
@@ -1081,111 +1516,405 @@
       <a href="refund.html">Refund Policy</a>
       <a href="contact.html">Contact</a>
     </div>
-    <p>© 2026 VELVET by Hot Didi. Strictly 18+ bold romance, couple games &amp; attraction lifestyle. Zero explicit or pornographic media.</p>
+    <p>© 2026 VELVET — Hot Didi &amp; Sexy Lady. Strictly 18+ bold romance, flirting guides &amp; couple games. Zero explicit or pornographic media.</p>
   </footer>
 
   <script>
-    // Doosri photo (1000048005.jpg) ka naam badalna ho toh sirf yeh ek line change karein:
-    const FEATURED_MUSE_NAME = "Velvet Guest";
+    // Persona names
+    const OWNER_NAME = "Hot Didi";   // 1000048006.jpg
+    const MUSE_NAME = "Sexy Lady";   // 1000048005.jpg
 
-    document.getElementById("heroMuseName").textContent = FEATURED_MUSE_NAME;
-    document.getElementById("cardMuseName").textContent = FEATURED_MUSE_NAME;
+    document.getElementById("heroOwnerName").textContent = OWNER_NAME;
+    document.getElementById("cardOwnerName").textContent = OWNER_NAME;
+    document.getElementById("heroMuseName").textContent = MUSE_NAME;
+    document.getElementById("cardMuseName").textContent = MUSE_NAME;
 
-    // Handle missing image files cleanly if opened before uploading JPGs
-    document.querySelectorAll("img[data-fallback]").forEach((img) => {
-      img.addEventListener("error", () => {
-        img.style.display = "none";
-        const box = img.closest(".duo-pane, .muse-media");
-        if (box) box.classList.add("img-missing");
-      });
-    });
-
-    // Mood Lighting Switcher (matches both photos together)
-    const moodSwitcher = document.getElementById("moodSwitcher");
-    moodSwitcher.addEventListener("click", (e) => {
-      const btn = e.target.closest(".mood-btn");
-      if (!btn) return;
-      document.querySelectorAll(".mood-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.body.classList.remove("mood-velvet", "mood-noir", "mood-natural");
-      document.body.classList.add(btn.dataset.mood);
-    });
-
-    // Interactive Couple Prompts
-    const prompts = [
-      '"Aaj raat bina phone ke 10 minute — batao pehli baar mujhe dekhkar tumhare dimaag mein exact kya aaya tha?"',
-      '"Dare: Apne partner ke kaan mein ek aisi line whisper karo jo sirf tum dono samajhte ho — bina hase!"',
-      '"Agar hume ek poori baarish wali raat bina kisi signal wale cabin mein mil jaye, sabse pehle kya karoge?"',
-      '"Truth: Meri kaunsi ek aadat ya look tumhe sabse zyada distract karti hai jab hum public mein hote hain?"',
-      '"Dare: Agle 60 seconds tak bina kuch bole sirf eye contact rakho — jo pehle smile karega woh next round haarega."',
-      '"Late-night text challenge: Bina vulgar hue ek line mein likho ki tum aaj mujhe kahan dekhna chahte ho."'
+    // 6 Lookbook Gallery Items
+    const lookbookItems = [
+      {
+        src: "1000048006.jpg",
+        code: "01",
+        tag: "Owner · Live",
+        gold: true,
+        title: `${OWNER_NAME} — Golden Hour`,
+        desc: "VELVET ki Founder & main face. Signature calm gaze, warm glow aur unfiltered confidence.",
+        blurred: false
+      },
+      {
+        src: "1000048005.jpg",
+        code: "02",
+        tag: "Muse · Live",
+        gold: false,
+        title: `${MUSE_NAME} — Soft Tease`,
+        desc: "VELVET ki featured co-host. After-hours editorial vibe, playful smile aur bold late-night energy.",
+        blurred: false
+      },
+      {
+        src: "look3.jpg",
+        code: "03",
+        tag: "Upload Slot",
+        gold: false,
+        title: "Midnight Rooftop Mood",
+        desc: "Is card par photo lagane ke liye repo mein 'look3.jpg' naam se licensed image upload karein.",
+        blurred: false
+      },
+      {
+        src: "look4.jpg",
+        code: "04",
+        tag: "Upload Slot",
+        gold: false,
+        title: "Red Velvet Studio Set",
+        desc: "Is card par photo lagane ke liye repo mein 'look4.jpg' naam se licensed image upload karein.",
+        blurred: false
+      },
+      {
+        src: "look5.jpg",
+        code: "05",
+        tag: "VIP Blur",
+        gold: true,
+        title: "After-Hours Noir Edit",
+        desc: "VIP blurred preview slot — 'look5.jpg' upload karein. Card tap karke blur reveal test karein.",
+        blurred: true
+      },
+      {
+        src: "look6.jpg",
+        code: "06",
+        tag: "VIP Blur",
+        gold: true,
+        title: "Suite 404 Secret Drop",
+        desc: "Private Friday drop slot — 'look6.jpg' upload karein. Velvet Pass preview style.",
+        blurred: true
+      }
     ];
 
-    let dareIdx = 0;
-    const dareOutput = document.getElementById("dareOutput");
-    document.getElementById("nextDareBtn").addEventListener("click", () => {
-      dareOutput.style.opacity = "0";
-      setTimeout(() => {
-        dareIdx = (dareIdx + 1) % prompts.length;
-        dareOutput.textContent = prompts[dareIdx];
-        dareOutput.style.opacity = "1";
-      }, 180);
-    });
+    // 3-Level Flirt & Bold Tease Deck (non-explicit)
+    const heatDeck = {
+      soft: [
+        '"Pata nahi tum mein kya aisa hai — normal baat bhi thodi interesting lagne lagti hai."',
+        '"Ek baat batao: hamesha itna dangerous smile rakhte ho ya sirf mujhe distract karne ke liye?"',
+        '"Chai pe milna bahut simple ho gaya… is baar late-evening drive par chalte hain, bina map ke."',
+        '"Tumhara reply late aata hai phir bhi ghussa nahi aata — clearly unfair advantage hai tumhare paas."'
+      ],
+      bold: [
+        '"Aaj raat phone silent par rakho… aur batao pehli baar mujhe dekhkar dimaag mein exact kya chala tha?"',
+        '"Itni innocent look rakhna illegal hona chahiye — especially jab baat double-meaning ho rahi ho."',
+        '"Main sweet talk par trust nahi karta/karti — agar himmat hai toh woh ek line bolo jo subah tak yaad rahe."',
+        '"Dare: Agle 60 seconds bina kuch bole sirf eye contact rakho — jo pehle smile karega woh haar jayega."',
+        '"Tumhari aawaaz mein ek weird problem hai — kaam par focus karne nahi deti."'
+      ],
+      midnight: [
+        '"Aaj neend aane ke chances zero hain — kamre ki khamoshi se zyada tumhara khayal distracting lag raha hai."',
+        '"Bina kuch bole bas paas aakar baitho… dekhte hain kitni der tak hum sirf baatein hi karte hain."',
+        '"Message mein half-story bhejna band karo — ya poora confess karo, ya aaj raat seedha milkar batao."',
+        '"Truth: Shareef dikhne ka drama kiska hai, aur raat 1 baje ke baad zyada naughty side kiska jaagta hai?"',
+        '"Tum jab dheere se mera naam lete ho na, saari good-behaviour wali planning wahin khatam ho jaati hai."',
+        '"Signal weak tha ya irada? Kyunki late-night drive par achanak lights dim aur gaana slow hona coincidence nahi hota."'
+      ]
+    };
 
-    // Bold non-explicit collection cards
+    const heatLabels = { soft: "Heat: 1/3", bold: "Heat: 2/3", midnight: "Heat: 3/3" };
+    const heatBarCount = { soft: 1, bold: 2, midnight: 3 };
+
+    // Polls
+    const polls = [
+      {
+        id: "p1",
+        q: "Raat 12 baje kya zyada turn-on hai?",
+        a: { label: "Slow whisper & eye contact", pct: 64 },
+        b: { label: "Cheeky teasing text war", pct: 36 }
+      },
+      {
+        id: "p2",
+        q: "Perfect bold date vibe?",
+        a: { label: "Rainy rooftop, locked gate", pct: 58 },
+        b: { label: "Midnight drive, empty road", pct: 42 }
+      },
+      {
+        id: "p3",
+        q: "Kis cheez se sabse tez chemistry banti hai?",
+        a: { label: "Unfiltered confident voice", pct: 53 },
+        b: { label: "Mystery & half-answered smiles", pct: 47 }
+      }
+    ];
+
+    // Content Library Cards
     const stories = [
       {
         title: "Elevator Stop — Floor 14",
         category: "Stories",
         time: "7 min read",
         vip: false,
-        excerpt: "Late-night hotel return mein bijli 4 minute ke liye gayi, aur chupchaap khade do strangers ne rules tod diye...",
-        fullPreview: "The mirror lights flickered twice and vanished. Only the soft red button glow remained between them. 'Scared of the dark?' she asked, voice barely above a whisper. He took half a step closer. 'Only of pretending I don't notice your perfume.'"
+        excerpt: "Late-night return mein lift 4 minute ruki, aur khamosh khade do strangers ne rules tod diye...",
+        fullPreview: "Only the dim red panel glow stayed between them. 'Andhere se darr lagta hai?' she whispered softly. He stepped half a foot closer without breaking eye contact. 'Sirf is baat se ki ab mujhe pretend karna padega I didn't notice your perfume.'"
       },
       {
-        title: "Suite 404: The Midnight Note",
+        title: "Suite 404: Scented Black Card",
         category: "Stories",
         time: "10 min read",
         vip: true,
-        excerpt: "Door ke neeche sarki ek perfume wali black card par likha tha: 'Bar band hone ke baad milte hain...'",
-        fullPreview: "She smelled bergamot and dark rose before even opening the envelope. Inside, just one line in gold ink: 'Don't wear the usual smile tonight. Come at 12:30 — alone.' The digital clock hit 12:18."
+        excerpt: "Door ke neeche sarki envelope par gold ink mein sirf itna likha tha: '12:30 — akele aana...'",
+        fullPreview: "Cedarwood, dark rose aur ek cheeky hint. Inside the envelope: 'Usual boring smile mat lana. Bar close hone ke baad corridor ke end wale corner par milo — agar dare accept ho.'"
       },
       {
-        title: "12 Text Lines That Spark Tension",
+        title: "15 Cheeky Late-Night Texts",
         category: "Flirt",
         time: "6 min guide",
         vip: false,
-        excerpt: "Boring 'kya kar rahe ho' chhodo — late-night teasing replies jo curiosity aur pull dono turant badha dein.",
-        fullPreview: "Late-night chemistry messaging mein overuse of emojis ya desperation nahi, balki calm confidence aur playful pause kaam karta hai. Example: 'Just saw something that reminded me of you... abhi nahi bataunga, kal milkar dekhna.'"
+        excerpt: "'Kya kar rahe ho' chhodo — double-meaning teasing replies jo instant curiosity aur tension badha dein.",
+        fullPreview: "Boring small talk attraction ko maar deti hai. Playful gap use karo: 'Tumse ek shameless sawaal poochna tha… par abhi mood change ho gaya, kal milkar poochunga.' Curiosity instantly spike hoti hai."
       },
       {
-        title: "After-Hours Truth or Dare Deck",
+        title: "Sexy Lady's Truth or Dare (60 Cards)",
         category: "Games",
         time: "60 cards",
         vip: true,
-        excerpt: "Couples ke liye teen levels: Warm-Up, Bold Tension, aur Midnight Confessions — bina awkward hue mood banayein.",
-        fullPreview: "Is deck ke pehle 10 cards conversation warm karte hain, agle 25 playful flirting badhate hain, aur final 25 late-night honest fantasies aur deep closeness ke liye design kiye gaye hain."
+        excerpt: "Three spicy levels — Warm-Up, Bold Tease, aur Midnight Confessions couples ke liye.",
+        fullPreview: "Zero cringe, high tension. Har round pehle playful honesty kholta hai, aur Level 3 cards midnight closeness aur unfiltered bold desires explore karwane ke liye banaye gaye hain."
       },
       {
-        title: "Eye Contact & Voice Pacing",
+        title: "Dangerous Voice & 3-Second Pause",
         category: "Flirt",
         time: "8 min guide",
         vip: true,
-        excerpt: "Hot Didi ka breakdown — kyun slow tone aur 3-second pause expensive perfume se zyada magnetic lagte hain.",
-        fullPreview: "Jab koi jaldi-jaldi bolta hai toh nervousness dikhti hai. Ek deliberate pause, thodi dheemi voice tone aur calm eye-line presence ko immediately bold aur unforgettable banati hai."
+        excerpt: "Hot Didi ka breakdown — kaise slow pacing aur steady gaze bina kuch bole sab kuch keh deti hai.",
+        fullPreview: "Jaldi bolna nervousness dikhata hai. Answer dene se pehle 2–3 second silent smile aur slightly lower voice tone room ka poora atmosphere instantly bold bana deti hai."
       },
       {
-        title: "Rainy Rooftop — Episode 02",
-        category: "Stories",
-        time: "11 min read",
+        title: "Midnight Rain — Voice Session 01",
+        category: "Audio",
+        time: "11 min audio",
         vip: true,
-        excerpt: "Pichhle episode ki baarish khatam nahi hui thi — is baar terrace gate andar se lock ho chuka tha...",
-        fullPreview: "Thunder rolled across the skyline as they stood under the last dry canopy. She handed him the half-empty glass without breaking eye contact. 'Ab bahane khatam ho gaye,' she murmured softly."
+        excerpt: "Headphones lagaao — baarish ki aawaaz aur slow teasing storytelling monsoon late-night vibe ke liye.",
+        fullPreview: "VIP audio series ka teaser: soft rain ambience, warm minimal chords, aur close-mic calm storytelling jo late-night unwinding aur romantic mood setting ke liye curated hai."
+      },
+      {
+        title: "Last Dry Corner — Episode 02",
+        category: "Stories",
+        time: "9 min read",
+        vip: true,
+        excerpt: "Baarish tez ho gayi thi aur terrace ka door andar se click ho chuka tha...",
+        fullPreview: "Thunder rolled overhead while streetlights melted into the wet floor. She leaned back against the railing with a slow smirk. 'Ab bahane khatam ho gaye — tumhari turn hai.'"
+      },
+      {
+        title: "Couples' Weekend Dare Checklist",
+        category: "Games",
+        time: "24 dares",
+        vip: false,
+        excerpt: "Phone-free dinner, bold dress-code twist aur unexpected whisper challenges ek hi PDF pack mein.",
+        fullPreview: "Sample Dare #04: Dinner table par poori shaam bina direct naam liye sirf cheeky code-names aur eye signals se baat karo — jo rule todega, woh midnight round ka task choose karega."
       }
     ];
 
+    // Smart image loader (handles cached images safely)
+    function attachSmartImg(img) {
+      const slot = img.closest("[data-img-slot]");
+      const onLoad = () => {
+        img.classList.add("loaded");
+        if (slot) slot.classList.add("has-photo");
+      };
+      const onErr = () => {
+        img.classList.add("hidden");
+        if (slot) slot.classList.add("no-photo");
+      };
+      img.addEventListener("load", onLoad);
+      img.addEventListener("error", onErr);
+      if (img.complete) {
+        if (img.naturalWidth > 0) onLoad();
+        else onErr();
+      }
+    }
+
+    // Render Gallery
+    const galleryGrid = document.getElementById("galleryGrid");
+    const galleryModal = document.getElementById("galleryModal");
+
+    lookbookItems.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "gallery-card" + (item.blurred ? " vip-blurred" : "");
+
+      const media = document.createElement("div");
+      media.className = "gallery-media";
+      media.setAttribute("data-img-slot", "");
+
+      const fallback = document.createElement("div");
+      fallback.className = "slot-fallback";
+      const circle = document.createElement("div");
+      circle.className = "slot-silhouette";
+      circle.textContent = item.code;
+      const small = document.createElement("small");
+      small.textContent = `Upload ${item.src}`;
+      fallback.append(circle, small);
+
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.title;
+      img.setAttribute("data-smart", "");
+
+      const badge = document.createElement("span");
+      badge.className = "gallery-badge" + (item.gold ? " gold" : "");
+      badge.textContent = item.tag;
+
+      const blurHint = document.createElement("div");
+      blurHint.className = "blur-hint";
+      const bhSpan = document.createElement("span");
+      bhSpan.textContent = "Tap to Peek";
+      blurHint.appendChild(bhSpan);
+
+      const overlay = document.createElement("div");
+      overlay.className = "gallery-overlay";
+      const h3 = document.createElement("h3");
+      h3.textContent = item.title;
+      const p = document.createElement("p");
+      p.textContent = item.blurred ? "VIP tease card · Tap to reveal" : "Tap to enlarge";
+      overlay.append(h3, p);
+
+      media.append(fallback, img, badge, blurHint, overlay);
+      card.appendChild(media);
+      galleryGrid.appendChild(card);
+
+      attachSmartImg(img);
+
+      card.addEventListener("click", () => {
+        if (item.blurred && media.classList.contains("has-photo") && !card.classList.contains("revealed")) {
+          card.classList.add("revealed");
+          p.textContent = "Tap again to enlarge";
+          return;
+        }
+        document.getElementById("lbBadge").textContent = item.tag;
+        document.getElementById("lbTitle").textContent = item.title;
+        document.getElementById("lbDesc").textContent = item.desc;
+        const lbImg = document.getElementById("lbImage");
+        if (media.classList.contains("has-photo")) {
+          lbImg.src = item.src;
+          lbImg.alt = item.title;
+          lbImg.style.display = "block";
+        } else {
+          lbImg.style.display = "none";
+        }
+        galleryModal.classList.add("open");
+      });
+    });
+
+    // Attach smart loader to Hero + Duo images
+    document.querySelectorAll(".hero img[data-smart], #duo img[data-smart]").forEach(attachSmartImg);
+
+    // Mood Switcher
+    document.getElementById("moodSwitcher").addEventListener("click", (e) => {
+      const btn = e.target.closest(".mood-btn");
+      if (!btn) return;
+      document.querySelectorAll(".mood-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.body.classList.remove("mood-crimson", "mood-rose", "mood-noir", "mood-natural");
+      document.body.classList.add(btn.dataset.mood);
+    });
+
+    // Heat Meter Flirt Generator
+    let activeLevel = "bold";
+    let lineIndex = 0;
+    const heatQuote = document.getElementById("heatQuote");
+    const heatLabel = document.getElementById("heatLabel");
+    const copyStatus = document.getElementById("copyStatus");
+
+    function updateHeatUI(fade = true) {
+      const list = heatDeck[activeLevel];
+      const text = list[lineIndex % list.length];
+      heatLabel.textContent = heatLabels[activeLevel];
+      document.querySelectorAll(".heat-bar").forEach((bar) => {
+        bar.classList.toggle("on", Number(bar.dataset.bar) <= heatBarCount[activeLevel]);
+      });
+      if (fade) {
+        heatQuote.style.opacity = "0";
+        setTimeout(() => {
+          heatQuote.textContent = text;
+          heatQuote.style.opacity = "1";
+        }, 160);
+      } else {
+        heatQuote.textContent = text;
+      }
+    }
+
+    document.getElementById("heatTabs").addEventListener("click", (e) => {
+      const tab = e.target.closest(".heat-tab");
+      if (!tab) return;
+      document.querySelectorAll(".heat-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      activeLevel = tab.dataset.level;
+      lineIndex = 0;
+      copyStatus.textContent = "Tap Copy & drop it in their DMs.";
+      updateHeatUI(true);
+    });
+
+    document.getElementById("nextHeatBtn").addEventListener("click", () => {
+      lineIndex = (lineIndex + 1) % heatDeck[activeLevel].length;
+      copyStatus.textContent = "Tap Copy & drop it in their DMs.";
+      updateHeatUI(true);
+    });
+
+    document.getElementById("copyHeatBtn").addEventListener("click", async () => {
+      const raw = heatQuote.textContent.replace(/^"|"$/g, "");
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(raw);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = raw;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        copyStatus.textContent = "Copied! ✓ Ab DM mein bhej do.";
+      } catch (_) {
+        copyStatus.textContent = "Auto-copy blocked — line select karke copy karein.";
+      }
+    });
+
+    updateHeatUI(false);
+
+    // Render Midnight Polls
+    const pollGrid = document.getElementById("pollGrid");
+    polls.forEach((poll) => {
+      const card = document.createElement("div");
+      card.className = "poll-card";
+      const h3 = document.createElement("h3");
+      h3.textContent = poll.q;
+      card.appendChild(h3);
+
+      const mkOpt = (choice) => {
+        const btn = document.createElement("button");
+        btn.className = "poll-opt";
+        const fill = document.createElement("div");
+        fill.className = "poll-fill";
+        const lbl = document.createElement("span");
+        lbl.textContent = choice.label;
+        const pct = document.createElement("span");
+        pct.className = "poll-pct";
+        pct.textContent = "";
+        btn.append(fill, lbl, pct);
+        return { btn, fill, pct, data: choice };
+      };
+
+      const optA = mkOpt(poll.a);
+      const optB = mkOpt(poll.b);
+
+      const reveal = (selected) => {
+        optA.btn.classList.toggle("selected", selected === optA);
+        optB.btn.classList.toggle("selected", selected === optB);
+        optA.fill.style.width = `${optA.data.pct}%`;
+        optB.fill.style.width = `${optB.data.pct}%`;
+        optA.pct.textContent = `${optA.data.pct}%`;
+        optB.pct.textContent = `${optB.data.pct}%`;
+      };
+
+      optA.btn.addEventListener("click", () => reveal(optA));
+      optB.btn.addEventListener("click", () => reveal(optB));
+
+      card.append(optA.btn, optB.btn);
+      pollGrid.appendChild(card);
+    });
+
+    // Story Cards & Filter
     const grid = document.getElementById("cardGrid");
-    const filterBar = document.getElementById("filterBar");
     const readerModal = document.getElementById("readerModal");
     const planModal = document.getElementById("planModal");
     const ageGate = document.getElementById("ageGate");
@@ -1204,37 +1933,44 @@
 
         const top = document.createElement("div");
         top.className = "card-top";
-        const catSpan = document.createElement("span");
-        catSpan.textContent = item.category;
-        const badgeSpan = document.createElement("span");
-        badgeSpan.textContent = item.vip ? "VIP" : "Free";
-        if (item.vip) badgeSpan.className = "vip-tag";
-        top.append(catSpan, badgeSpan);
+        const cat = document.createElement("span");
+        cat.textContent = item.category;
+        const tag = document.createElement("span");
+        tag.textContent = item.vip ? "VIP" : "Free";
+        if (item.vip) tag.className = "vip-tag";
+        top.append(cat, tag);
 
-        const bodyWrap = document.createElement("div");
-        const title = document.createElement("h3");
-        title.textContent = item.title;
-        const excerpt = document.createElement("p");
-        excerpt.textContent = item.excerpt;
-        bodyWrap.append(top, title, excerpt);
+        const body = document.createElement("div");
+        const h3 = document.createElement("h3");
+        h3.textContent = item.title;
+        const p = document.createElement("p");
+        p.textContent = item.excerpt;
+        body.append(top, h3, p);
 
         const meta = document.createElement("div");
         meta.className = "card-meta";
-        const timeSpan = document.createElement("span");
-        timeSpan.textContent = item.time;
+        const time = document.createElement("span");
+        time.textContent = item.time;
         const btn = document.createElement("button");
-        btn.className = "btn btn-outline";
-        btn.style.cssText = "padding: 7px 14px; font-size: 0.8rem;";
+        btn.className = "btn btn-outline btn-sm";
         btn.textContent = "Read Teaser";
-        btn.addEventListener("click", () => openReader(item));
-        meta.append(timeSpan, btn);
+        btn.addEventListener("click", () => {
+          document.getElementById("readerCategory").textContent = item.vip
+            ? `${item.category} · VIP Teaser`
+            : `${item.category} · Free Preview`;
+          document.getElementById("readerTime").textContent = item.time;
+          document.getElementById("readerTitle").textContent = item.title;
+          document.getElementById("readerBody").textContent = item.fullPreview;
+          readerModal.classList.add("open");
+        });
+        meta.append(time, btn);
 
-        card.append(bodyWrap, meta);
+        card.append(body, meta);
         grid.appendChild(card);
       });
     }
 
-    filterBar.addEventListener("click", (e) => {
+    document.getElementById("filterBar").addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-btn");
       if (!btn) return;
       document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
@@ -1242,16 +1978,9 @@
       renderCards(btn.dataset.filter);
     });
 
-    function openReader(item) {
-      document.getElementById("readerCategory").textContent = item.vip
-        ? `${item.category} · VIP Teaser`
-        : `${item.category} · Free Preview`;
-      document.getElementById("readerTime").textContent = item.time;
-      document.getElementById("readerTitle").textContent = item.title;
-      document.getElementById("readerBody").textContent = item.fullPreview;
-      readerModal.classList.add("open");
-    }
-
+    // Modals close logic
+    document.getElementById("closeLbBtn").addEventListener("click", () => galleryModal.classList.remove("open"));
+    document.getElementById("lbUnlockBtn").addEventListener("click", () => galleryModal.classList.remove("open"));
     document.getElementById("closeReaderBtn").addEventListener("click", () => readerModal.classList.remove("open"));
     document.getElementById("unlockFullBtn").addEventListener("click", () => readerModal.classList.remove("open"));
 
@@ -1269,19 +1998,21 @@
       document.getElementById("waitlistEmail").focus();
     });
 
-    [readerModal, planModal].forEach((modal) => {
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) modal.classList.remove("open");
+    [galleryModal, readerModal, planModal].forEach((m) => {
+      m.addEventListener("click", (e) => {
+        if (e.target === m) m.classList.remove("open");
       });
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        galleryModal.classList.remove("open");
         readerModal.classList.remove("open");
         planModal.classList.remove("open");
       }
     });
 
+    // Waitlist form (demo)
     document.getElementById("waitlistForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const email = document.getElementById("waitlistEmail").value.trim();

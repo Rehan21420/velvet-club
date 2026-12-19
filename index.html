@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VELVET — After-Dark Lounge | Mubashshir &amp; Sexy Lady</title>
+  <title>VELVET — Hot Didi, Sexy Lady &amp; Mubashshir | After-Dark Lounge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -120,7 +120,7 @@
 
     .brand-sub {
       font-size: 0.62rem;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--rose);
       margin-top: 2px;
@@ -187,37 +187,14 @@
     img[data-smart].loaded { opacity: 1; }
     img[data-smart].hidden { display: none; }
 
-    .pane-fallback {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: #ffd3e0;
-      z-index: 1;
-    }
-
-    .pane-fallback span {
-      border: 1px dashed var(--neon-border);
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.48);
-    }
-
-    .has-photo .pane-fallback,
-    .has-photo .slot-fallback { display: none; }
-
-    /* Hero: Solo Hot Didi Showcase */
+    /* Hero */
     .hero {
       max-width: 1180px;
       margin: 0 auto;
       padding: 52px 22px 46px;
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 44px;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 40px;
       align-items: center;
     }
 
@@ -300,98 +277,148 @@
       letter-spacing: 0.05em;
     }
 
-    .solo-wrapper {
+    /* Trio Hero Showcase (Hot Didi + Sexy Lady + Mubashshir) */
+    .trio-wrapper {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .hero-solo {
+    .trio-stage {
       position: relative;
       height: 500px;
       border-radius: 28px;
       overflow: hidden;
-      background: linear-gradient(155deg, #2b0714, #0b0306);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: linear-gradient(155deg, #270713, #0b0306);
       border: 1px solid rgba(255, 63, 119, 0.42);
       box-shadow:
         0 32px 95px rgba(155, 16, 52, 0.48),
         0 0 0 1px rgba(224, 189, 116, 0.14) inset;
     }
 
-    .hero-solo::before {
+    /* Soft seam fade between all three panels */
+    .trio-stage::before {
       content: "";
       position: absolute;
       inset: 0;
       z-index: 3;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(5, 2, 4, 0.16) 0%, transparent 32%, rgba(5, 2, 4, 0.35) 68%, rgba(5, 2, 4, 0.96) 100%);
+      background:
+        linear-gradient(
+          90deg,
+          rgba(5, 2, 4, 0.45) 0%,
+          transparent 10%,
+          transparent 27%,
+          rgba(18, 4, 10, 0.8) 33.3%,
+          transparent 40%,
+          transparent 60%,
+          rgba(18, 4, 10, 0.8) 66.6%,
+          transparent 73%,
+          transparent 90%,
+          rgba(5, 2, 4, 0.45) 100%
+        ),
+        linear-gradient(180deg, rgba(5, 2, 4, 0.24) 0%, transparent 25%, rgba(5, 2, 4, 0.34) 65%, rgba(5, 2, 4, 0.96) 100%);
     }
 
-    .hero-solo::after {
+    .trio-stage::after {
       content: "";
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 25% 24%, rgba(255, 63, 119, 0.28), transparent 55%),
-        linear-gradient(135deg, rgba(145, 18, 48, 0.48), rgba(28, 5, 16, 0.42));
+        radial-gradient(circle at 18% 28%, rgba(255, 63, 119, 0.3), transparent 52%),
+        radial-gradient(circle at 52% 25%, rgba(216, 27, 79, 0.34), transparent 54%),
+        radial-gradient(circle at 84% 35%, rgba(190, 20, 62, 0.4), transparent 56%),
+        linear-gradient(135deg, rgba(145, 18, 48, 0.56), rgba(28, 5, 16, 0.46));
       mix-blend-mode: color;
       transition: opacity 0.35s ease, background 0.35s ease;
     }
 
-    .hero-solo img {
+    .trio-pane {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(160deg, #320817, #0c0307);
+    }
+
+    .trio-pane img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: 50% 16%;
-      transform: scale(1.03);
-      filter: contrast(1.12) brightness(0.86) saturate(0.84);
+      transform: scale(1.04);
+      filter: contrast(1.14) brightness(0.84) saturate(0.8);
     }
 
-    .hero-solo:hover img.loaded { transform: scale(1.07); }
+    .trio-pane:hover img.loaded { transform: scale(1.1); }
 
-    .solo-caption {
+    .pane-fallback {
       position: absolute;
-      inset: auto 18px 18px 18px;
-      z-index: 5;
+      inset: 0;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: #ffd3e0;
+      z-index: 1;
     }
 
-    .solo-label {
+    .pane-fallback span {
+      border: 1px dashed var(--neon-border);
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.48);
+    }
+
+    .has-photo .pane-fallback,
+    .has-photo .slot-fallback { display: none; }
+
+    .trio-caption {
+      position: absolute;
+      inset: auto 12px 14px 12px;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .trio-label {
       background: rgba(5, 2, 4, 0.78);
       backdrop-filter: blur(10px);
-      border: 1px solid var(--neon-border);
-      padding: 10px 16px;
-      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 10px;
+      border-radius: 12px;
+      text-align: center;
     }
 
-    .solo-label span {
+    .trio-label.accent {
+      border-color: var(--neon-border);
+    }
+
+    .trio-label span {
       display: block;
-      font-size: 0.65rem;
-      letter-spacing: 0.14em;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--rose);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .solo-label strong {
+    .trio-label strong {
       font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
+      font-size: 0.92rem;
       color: var(--gold);
-    }
-
-    .solo-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      background: rgba(5, 2, 4, 0.76);
-      border: 1px solid var(--border);
-      color: #ffd5e2;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Mood Switcher */
@@ -433,25 +460,22 @@
     }
 
     /* Lighting Modes */
-    .mood-noir .hero-solo::after,
-    .mood-noir .owner-media::after,
-    .mood-noir .gallery-media::after,
-    .mood-noir .fc-stage::after { opacity: 0.12; }
+    .mood-noir .trio-stage::after,
+    .mood-noir .host-media::after,
+    .mood-noir .gallery-media::after { opacity: 0.12; }
     .mood-noir img[data-smart] { filter: grayscale(100%) contrast(1.24) brightness(0.86); }
 
-    .mood-rose .hero-solo::after,
-    .mood-rose .owner-media::after,
-    .mood-rose .gallery-media::after,
-    .mood-rose .fc-stage::after {
+    .mood-rose .trio-stage::after,
+    .mood-rose .host-media::after,
+    .mood-rose .gallery-media::after {
       opacity: 0.85;
       background: linear-gradient(145deg, rgba(255, 92, 168, 0.38), rgba(74, 14, 52, 0.45));
     }
     .mood-rose img[data-smart] { filter: contrast(1.08) brightness(0.9) saturate(1.05); }
 
-    .mood-natural .hero-solo::after,
-    .mood-natural .owner-media::after,
-    .mood-natural .gallery-media::after,
-    .mood-natural .fc-stage::after { opacity: 0; }
+    .mood-natural .trio-stage::after,
+    .mood-natural .host-media::after,
+    .mood-natural .gallery-media::after { opacity: 0; }
     .mood-natural img[data-smart] { filter: contrast(1.02) brightness(0.96) saturate(1.02); }
 
     /* Marquee Ticker */
@@ -487,7 +511,7 @@
     section {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 60px 22px;
+      padding: 62px 22px;
     }
 
     .section-head {
@@ -500,89 +524,12 @@
     }
 
     .section-head h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
-    .section-head p { color: var(--muted); max-width: 540px; font-size: 0.95rem; }
+    .section-head p { color: var(--muted); max-width: 520px; font-size: 0.95rem; }
 
-    /* Separate Owner Spotlight Card (Hot Didi solo) */
-    .owner-card {
-      background: linear-gradient(160deg, rgba(125, 15, 43, 0.2), rgba(14, 6, 11, 0.98));
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      align-items: stretch;
-      box-shadow: 0 22px 64px rgba(125, 15, 43, 0.22);
-    }
-
-    .owner-media {
-      position: relative;
-      min-height: 320px;
-      overflow: hidden;
-      background: linear-gradient(160deg, #320817, #0c0307);
-    }
-
-    .owner-media::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(155deg, rgba(216, 27, 79, 0.34), rgba(5, 2, 4, 0.32));
-      mix-blend-mode: color;
-      transition: opacity 0.35s ease;
-    }
-
-    .owner-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 16%;
-      filter: contrast(1.08) brightness(0.88) saturate(0.86);
-    }
-
-    .owner-body {
-      padding: 36px 38px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .role-pill {
-      display: inline-block;
-      width: fit-content;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(224, 189, 116, 0.14);
-      border: 1px solid var(--border);
-      color: var(--gold);
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .role-pill.rose {
-      background: rgba(216, 27, 79, 0.18);
-      border-color: var(--neon-border);
-      color: #ffd3e0;
-    }
-
-    .owner-body h3 { font-size: clamp(1.8rem, 3vw, 2.3rem); }
-    .owner-body p { color: var(--muted); font-size: 0.96rem; max-width: 600px; }
-
-    .quote-line {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      color: #ffdce7;
-      font-size: 1rem;
-      border-left: 2px solid var(--rose);
-      padding-left: 14px;
-      margin-top: 4px;
-    }
-
-    /* Private Lookbook Gallery (4 balanced separate cards) */
+    /* Private Lookbook Gallery (6 cards) */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
 
@@ -652,15 +599,15 @@
     }
 
     .slot-silhouette {
-      width: 68px;
-      height: 68px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       border: 1px solid rgba(255, 143, 177, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       color: var(--gold);
       margin-bottom: 12px;
       background: rgba(216, 27, 79, 0.16);
@@ -668,7 +615,1509 @@
     }
 
     .slot-fallback small {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      
+      color: #ffd3e0;
+      opacity: 0.9;
+    }
+
+    .gallery-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 4;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(5, 2, 4, 0.78);
+      border: 1px solid var(--neon-border);
+      color: #ffd2e0;
+    }
+
+    .gallery-badge.gold {
+      border-color: var(--border);
+      color: var(--gold);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 16px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .gallery-overlay h3 { font-size: 1.18rem; color: #fff; }
+    .gallery-overlay p { font-size: 0.8rem; color: #e6ced4; }
+
+    .blur-hint {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .gallery-card.vip-blurred:not(.revealed) .gallery-media.has-photo .blur-hint {
+      display: flex;
+    }
+
+    .blur-hint span {
+      background: rgba(5, 2, 4, 0.8);
+      border: 1px solid var(--neon-border);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    /* Trio Cards (3 balanced portrait columns) */
+    .hosts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .host-card {
+      background: linear-gradient(165deg, rgba(125, 15, 43, 0.16), rgba(14, 6, 11, 0.96));
+      border: 1px solid var(--neon-border);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .host-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .host-media {
+      position: relative;
+      height: 310px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #320817, #0c0307);
+    }
+
+    .host-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(216, 27, 79, 0.22), rgba(5, 2, 4, 0.6));
+      mix-blend-mode: color;
+      transition: opacity 0.35s ease;
+    }
+
+    .host-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 16%;
+      filter: contrast(1.08) brightness(0.86) saturate(0.84);
+    }
+
+    .host-card:hover .host-media img.loaded {
+      transform: scale(1.05);
+    }
+
+    .host-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .role-pill {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(224, 189, 116, 0.14);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .role-pill.rose {
+      background: rgba(216, 27, 79, 0.18);
+      border-color: var(--neon-border);
+      color: #ffd3e0;
+    }
+
+    .host-body h3 { font-size: 1.6rem; }
+    .host-body p { color: var(--muted); font-size: 0.91rem; }
+
+    .host-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #ffdce7;
+      font-size: 0.93rem;
+      border-left: 2px solid var(--rose);
+      padding-left: 12px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    /* 3-Level Heat Meter Generator */
+    .heat-box {
+      background:
+        radial-gradient(circle at 90% 15%, rgba(255, 63, 119, 0.22), transparent 44%),
+        linear-gradient(135deg, rgba(125, 15, 43, 0.26), rgba(14, 6, 11, 0.98));
+      border: 1px solid var(--neon-border);
+      border-radius: 26px;
+      padding: 36px 30px;
+      box-shadow: 0 24px 70px rgba(125, 15, 43, 0.24);
+    }
+
+    .heat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .heat-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .heat-tab {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .heat-tab.active, .heat-tab:hover {
+      background: linear-gradient(135deg, var(--rose), var(--crimson));
+      border-color: var(--soft-pink);
+      color: #fff;
+    }
+
+    .heat-meter {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .heat-bar {
+      width: 34px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.25s ease;
+    }
+
+    .heat-bar.on {
+      background: linear-gradient(90deg, var(--gold), var(--rose));
+    }
+
+    .heat-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.32rem, 2.7vw, 1.98rem);
+      line-height: 1.38;
+      color: #fff5f7;
+      min-height: 92px;
+      margin-bottom: 24px;
+      transition: opacity 0.18s ease;
+    }
+
+    .heat-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .heat-meta {
+      margin-left: auto;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Late-Night Poll */
+    .poll-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .poll-card {
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .poll-card h3 {
+      font-size: 1.24rem;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .poll-opt {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(0, 0, 0, 0.34);
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.2s ease;
+    }
+
+    .poll-opt:hover, .poll-opt.selected { border-color: var(--rose); }
+
+    .poll-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(216, 27, 79, 0.42), rgba(255, 63, 119, 0.18));
+      transition: width 0.55s ease;
+      z-index: 0;
+    }
+
+    .poll-opt span { position: relative; z-index: 1; }
+    .poll-pct { color: var(--gold); font-weight: 600; font-size: 0.82rem; }
+
+    /* Filters & Stories Grid */
+    .filters {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.84rem;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(135deg, var(--crimson), var(--wine));
+      border-color: var(--rose);
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--neon-border);
+      background: rgba(216, 27, 79, 0.07);
+      transform: translateY(-4px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .vip-tag {
+      background: rgba(216, 27, 79, 0.24);
+      border: 1px solid var(--neon-border);
+      color: #ffd0de;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+    }
+
+    .card h3 { font-size: 1.36rem; margin: 10px 0 8px; }
+    .card p { color: var(--muted); font-size: 0.91rem; }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 22px;
+    }
+
+    .price-card {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .price-card.featured {
+      border-color: var(--rose);
+      background: linear-gradient(165deg, rgba(216, 27, 79, 0.22), var(--bg-elevated) 62%);
+      box-shadow: 0 22px 64px rgba(125, 15, 43, 0.34);
+    }
+
+    .price { font-size: 2.25rem; font-weight: 700; }
+    .price span { font-size: 0.92rem; font-weight: 400; color: var(--muted); }
+
+    .features {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    .features li::before {
+      content: "✦ ";
+      color: var(--rose);
+    }
+
+    /* Waitlist */
+    .waitlist {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 63, 119, 0.2), transparent 45%),
+        linear-gradient(135deg, rgba(125, 15, 43, 0.26), rgba(14, 7, 11, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 46px 26px;
+      text-align: center;
+    }
+
+    .waitlist h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); margin-bottom: 10px; }
+    .waitlist p { color: var(--muted); margin-bottom: 24px; }
+
+    .waitlist-form {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .waitlist-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.5);
+      color: var(--text);
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    .waitlist-form input:focus { border-color: var(--rose); }
+
+    #waitlist-msg {
+      margin-top: 14px;
+      font-size: 0.91rem;
+      color: var(--gold);
+      min-height: 22px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 1, 3, 0.9);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+      overflow: hidden;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    /* Clean 3-photo backdrop inside Age Gate (zero distortion) */
+    .gate-bg {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .gate-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      filter: blur(3px) brightness(0.42) saturate(0.8);
+    }
+
+    .gate-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 2, 4, 0.68), rgba(5, 2, 4, 0.94));
+    }
+
+    .modal {
+      position: relative;
+      z-index: 1;
+      background: rgba(20, 8, 13, 0.97);
+      border: 1px solid var(--neon-border);
+      border-radius: 24px;
+      max-width: 540px;
+      width: 100%;
+      padding: 32px;
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal h2, .modal h3 { margin-bottom: 12px; color: var(--gold); }
+    .modal p { color: var(--muted); margin-bottom: 18px; font-size: 0.95rem; }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+      object-position: 50% 18%;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .locked-teaser {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px dashed var(--neon-border);
+      background: rgba(216, 27, 79, 0.1);
+      color: #ffd3e0;
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 34px 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding-top: 34px; }
+      .trio-stage { height: 420px; }
+      .hosts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .trio-stage { height: 320px; }
+      .trio-caption { inset: auto 8px 10px 8px; gap: 5px; }
+      .trio-label { padding: 5px 6px; border-radius: 10px; }
+      .trio-label span { font-size: 0.5rem; letter-spacing: 0.06em; }
+      .trio-label strong { font-size: 0.78rem; }
+      .hosts-grid { grid-template-columns: 1fr; }
+      .host-media { height: 300px; }
+      .heat-box { padding: 24px 20px; }
+      .heat-meta { margin-left: 0; width: 100%; }
+      .gallery-grid { gap: 12px; }
+      .gallery-overlay { padding: 12px; }
+      .gallery-overlay h3 { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body class="mood-crimson">
+  <div class="orb"></div>
+  <div class="orb two"></div>
+
+  <!-- 18+ Age Gate -->
+  <div class="modal-backdrop" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+    <div class="gate-bg" aria-hidden="true">
+      <div data-img-slot><img src="1000048006.jpg" alt="" data-smart /></div>
+      <div data-img-slot><img src="1000048005.jpg" alt="" data-smart /></div>
+      <div data-img-slot><img src="mubashshir.jpg" alt="" data-smart /></div>
+    </div>
+    <div class="modal" style="text-align: center;">
+      <span class="badge"><span class="dot-live"></span> 18+ Private Lounge</span>
+      <h2 id="ageGateTitle">Hot Didi, Sexy Lady &amp; Mubashshir</h2>
+      <p>
+        Bold flirting lines, teasing midnight stories, couple dares aur private lookbook drops.
+        Yahan koi pornographic ya explicit content nahi hota. Enter karne ke liye confirm karein ki aap 18+ hain.
+      </p>
+      <div class="modal-actions" style="justify-content: center;">
+        <button class="btn btn-primary" id="ageEnterBtn">I am 18+ — Enter</button>
+        <button class="btn btn-outline" id="ageLeaveBtn">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="modal" style="max-width: 500px; text-align: center;">
+      <span class="badge" id="lbBadge">Lookbook</span>
+      <img id="lbImage" class="lightbox-img" alt="Lookbook preview" style="display:none;" />
+      <h3 id="lbTitle">Title</h3>
+      <p id="lbDesc"></p>
+      <div class="modal-actions" style="justify-content: center;">
+        <button class="btn btn-outline" id="closeLbBtn">Close</button>
+        <a href="#pricing" class="btn btn-primary" id="lbUnlockBtn">Unlock VIP Vault</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Story Reader Modal -->
+  <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="modal">
+      <div class="card-top" style="margin-bottom: 10px;">
+        <span id="readerCategory">Category</span>
+        <span id="readerTime">5 min</span>
+      </div>
+      <h3 id="readerTitle">Title</h3>
+      <p id="readerBody"></p>
+      <div class="locked-teaser">
+        🔒 Is chapter ka next bold twist aur audio mood sirf Velvet Pass members ke liye unlocked hai.
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="closeReaderBtn">Close</button>
+        <a href="#pricing" class="btn btn-primary" id="unlockFullBtn">Unlock Velvet Pass</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plan Demo Modal -->
+  <div class="modal-backdrop" id="planModal" role="dialog" aria-modal="true" aria-labelledby="planTitle">
+    <div class="modal">
+      <h3 id="planTitle">Velvet Pass</h3>
+      <p>
+        Abhi yeh demo checkout preview hai. Live website par verified merchant gateway (jaise Razorpay ya Cashfree) connect karke automated access diya ja sakta hai.
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="closePlanBtn">Close</button>
+        <button class="btn btn-primary" id="confirmPlanBtn">Join Secret List</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <nav class="nav">
+      <a href="#" class="brand-wrap">
+        <span class="logo">VELVET</span>
+        <span class="brand-sub">Hot Didi × Sexy Lady × Mubashshir</span>
+      </a>
+      <div class="nav-links">
+        <a href="#lookbook">Lookbook</a>
+        <a href="#trio">The Trio</a>
+        <a href="#heat">Flirt Meter</a>
+        <a href="#polls">Polls</a>
+        <a href="#library">Drops</a>
+        <a href="#pricing">VIP Pass</a>
+      </div>
+      <a href="#pricing" class="btn btn-primary btn-sm">Unlock Pass</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="badge"><span class="dot-live"></span> After-Dark Edition · Non-Explicit</span>
+        <h1>Dangerously <em>Teasing</em>, Impossible to Ignore.</h1>
+        <p>
+          Raat 12 baje ka mood — cheeky flirt lines, slow-burn cliffhanger stories, bold couple dares aur private lookbook drops. Hosted by <strong>Hot Didi</strong>, <strong>Sexy Lady</strong> &amp; <strong>Mubashshir</strong> (Sexy Man).
+        </p>
+        <div class="hero-actions">
+          <a href="#lookbook" class="btn btn-primary">Open Lookbook</a>
+          <a href="#heat" class="btn btn-outline">Try Heat Meter</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>3 Hosts</strong>
+            <span>Owner &amp; Co-Hosts</span>
+          </div>
+          <div class="stat">
+            <strong>6 Looks</strong>
+            <span>Private Gallery</span>
+          </div>
+          <div class="stat">
+            <strong>Weekly</strong>
+            <span>Friday 10 PM Drops</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trio-wrapper">
+        <div class="trio-stage">
+          <div class="trio-pane" data-img-slot>
+            <div class="pane-fallback"><span>Upload 1000048006.jpg</span></div>
+            <img src="1000048006.jpg" alt="Hot Didi — Founder and Owner" data-smart />
+          </div>
+          <div class="trio-pane" data-img-slot>
+            <div class="pane-fallback"><span>Upload 1000048005.jpg</span></div>
+            <img src="1000048005.jpg" alt="Sexy Lady — Featured Muse" data-smart />
+          </div>
+          <div class="trio-pane" data-img-slot>
+            <div class="pane-fallback"><span>Upload mubashshir.jpg</span></div>
+            <img src="mubashshir.jpg" alt="Mubashshir — Sexy Man" data-smart />
+          </div>
+
+          <div class="trio-caption">
+            <div class="trio-label accent">
+              <span>Owner</span>
+              <strong id="heroOwnerName">Hot Didi</strong>
+            </div>
+            <div class="trio-label">
+              <span>Featured Muse</span>
+              <strong id="heroMuseName">Sexy Lady</strong>
+            </div>
+            <div class="trio-label accent">
+              <span id="heroManRole">Sexy Man</span>
+              <strong id="heroManName">Mubashshir</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="mood-bar">
+          <small>Filter Mood:</small>
+          <div class="mood-btns" id="moodSwitcher">
+            <button class="mood-btn active" data-mood="mood-crimson">Crimson</button>
+            <button class="mood-btn" data-mood="mood-rose">Soft Rose</button>
+            <button class="mood-btn" data-mood="mood-noir">Noir B&amp;W</button>
+            <button class="mood-btn" data-mood="mood-natural">Natural</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moving Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>✦ Hot Didi · Sexy Lady · Mubashshir</span>
+        <span>✦ Sexy Lady × Sexy Man</span>
+        <span>✦ Late-Night Flirt Lines</span>
+        <span>✦ Private Lookbook Drops</span>
+        <span>✦ Cheeky Couple Dares</span>
+        <span>✦ 18+ Non-Explicit Club</span>
+        <span>✦ Hot Didi · Sexy Lady · Mubashshir</span>
+        <span>✦ Sexy Lady × Sexy Man</span>
+        <span>✦ Late-Night Flirt Lines</span>
+        <span>✦ Private Lookbook Drops</span>
+        <span>✦ Cheeky Couple Dares</span>
+        <span>✦ 18+ Non-Explicit Club</span>
+      </div>
+    </div>
+
+    <!-- Private Lookbook Gallery -->
+    <section id="lookbook">
+      <div class="section-head">
+        <div>
+          <h2>Private Lookbook</h2>
+          <p>Tap karke full preview dekhein. Slot 03 mein apni photo <strong>mubashshir.jpg</strong> naam se upload karein — baaki slots (`look4.jpg`–`look6.jpg`) extra photos ke liye ready hain.</p>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- Meet the Trio -->
+    <section id="trio">
+      <div class="section-head">
+        <div>
+          <h2>Meet Hot Didi, Sexy Lady &amp; Mubashshir</h2>
+          <p>VELVET ki poori team — bold presence, witty confidence aur teasing chemistry.</p>
+        </div>
+      </div>
+
+      <div class="hosts-grid">
+        <article class="host-card">
+          <div class="host-media" data-img-slot>
+            <div class="pane-fallback"><span>Upload 1000048006.jpg</span></div>
+            <img src="1000048006.jpg" alt="Hot Didi — Founder and Owner" data-smart />
+          </div>
+          <div class="host-body">
+            <span class="role-pill">Founder &amp; Owner</span>
+            <h3 id="cardOwnerName">Hot Didi</h3>
+            <p>
+              Har Friday midnight drops, bold story twists aur couple confession challenges directly Hot Didi curate karti hain.
+            </p>
+            <div class="host-quote">"Seedha bolna boring hai — nasha toh adhoori baat aur ek smile mein hota hai."</div>
+          </div>
+        </article>
+
+        <article class="host-card">
+          <div class="host-media" data-img-slot>
+            <div class="pane-fallback"><span>Upload 1000048005.jpg</span></div>
+            <img src="1000048005.jpg" alt="Sexy Lady — Featured Muse" data-smart />
+          </div>
+          <div class="host-body">
+            <span class="role-pill rose">Featured Muse · Co-Host</span>
+            <h3 id="cardMuseName">Sexy Lady</h3>
+            <p>
+              Late-night flirting decks, cheeky date-night dares aur Velvet Lookbook ki bold co-host aur featured face.
+            </p>
+            <div class="host-quote">"Ek cheeky sawaal poori raat ka mood seedha switch kar sakta hai."</div>
+          </div>
+        </article>
+
+        <article class="host-card">
+          <div class="host-media" data-img-slot>
+            <div class="pane-fallback"><span>Upload mubashshir.jpg</span></div>
+            <img src="mubashshir.jpg" alt="Mubashshir — Sexy Man" data-smart />
+          </div>
+          <div class="host-body">
+            <span class="role-pill">Sexy Man · Co-Host</span>
+            <h3 id="cardManName">Mubashshir</h3>
+            <p>
+              Sexy Lady ke saath Velvet ke bold co-host — texting game, charisma playbooks aur late-night chemistry breakdowns Mubashshir handle karte hain.
+            </p>
+            <div class="host-quote">"Confidence shor nahi karta — calm vibe aur sahi timing khud notice ho jaati hai."</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive 3-Level Flirt / Heat Meter -->
+    <section id="heat">
+      <div class="heat-box">
+        <div class="heat-top">
+          <div class="heat-tabs" id="heatTabs">
+            <button class="heat-tab" data-level="soft">Level 1 · Soft Tease</button>
+            <button class="heat-tab active" data-level="bold">Level 2 · Bold Flirt</button>
+            <button class="heat-tab" data-level="midnight">Level 3 · After Midnight</button>
+          </div>
+          <div class="heat-meter">
+            <span id="heatLabel">Heat: 2/3</span>
+            <div class="heat-bar on" data-bar="1"></div>
+            <div class="heat-bar on" data-bar="2"></div>
+            <div class="heat-bar" data-bar="3"></div>
+          </div>
+        </div>
+
+        <div class="heat-quote" id="heatQuote"></div>
+
+        <div class="heat-actions">
+          <button class="btn btn-primary" id="nextHeatBtn">Next Line →</button>
+          <button class="btn btn-outline" id="copyHeatBtn">Copy Line</button>
+          <span class="heat-meta" id="copyStatus">Tap Copy &amp; drop it in their DMs.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Midnight Polls -->
+    <section id="polls">
+      <div class="section-head">
+        <div>
+          <h2>Midnight Confession Poll</h2>
+          <p>Apna pick tap karein aur sample community vibe dekhein (demo browser-side vote).</p>
+        </div>
+      </div>
+      <div class="poll-grid" id="pollGrid"></div>
+    </section>
+
+    <!-- Bold Content Drops -->
+    <section id="library">
+      <div class="section-head">
+        <div>
+          <h2>Tonight's Drops</h2>
+          <p>Free teasers aur VIP cards filter karke padhein — full episodes Velvet Pass mein unlock hote hain.</p>
+        </div>
+      </div>
+
+      <div class="filters" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Stories">Midnight Stories</button>
+        <button class="filter-btn" data-filter="Flirt">Bold Flirt</button>
+        <button class="filter-btn" data-filter="Games">Couple Dares</button>
+        <button class="filter-btn" data-filter="Audio">Audio Moods</button>
+        <button class="filter-btn" data-filter="VIP">VIP Locked</button>
+      </div>
+
+      <div class="grid" id="cardGrid"></div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="section-head">
+        <div>
+          <h2>Membership Plans</h2>
+          <p>Digital products aur monthly pass se recurring monetization structure.</p>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <h3>Guest</h3>
+            <div class="price">₹0 <span>/ forever</span></div>
+          </div>
+          <ul class="features">
+            <li>Public lookbook teasers</li>
+            <li>Heat Meter level 1–3 previews</li>
+            <li>Weekly free cliffhangers</li>
+          </ul>
+          <a href="#library" class="btn btn-outline">Start Free</a>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <h3>Velvet Pass</h3>
+            <div class="price">₹199 <span>/ month</span></div>
+          </div>
+          <ul class="features">
+            <li>Hot Didi's full-length bold romantic chapters</li>
+            <li>Sexy Lady's 60+ couple Truth &amp; Dare deck</li>
+            <li>Mubashshir's 100+ late-night flirt &amp; texting lines</li>
+            <li>Ad-free midnight dark mode</li>
+          </ul>
+          <button class="btn btn-primary plan-btn" data-plan="Velvet Pass (₹199/month)">Get Velvet Pass</button>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3>Noir Circle</h3>
+            <div class="price">₹499 <span>/ month</span></div>
+          </div>
+          <ul class="features">
+            <li>Sab Velvet Pass perks included</li>
+            <li>Friday private lookbook vault access</li>
+            <li>Voice-story audio mood packs</li>
+            <li>Downloadable date-night PDF kits</li>
+          </ul>
+          <button class="btn btn-outline plan-btn" data-plan="Noir Circle (₹499/month)">Join Noir Circle</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secret Waitlist -->
+    <section id="waitlist">
+      <div class="waitlist">
+        <h2>Friday 10 PM Secret Drop</h2>
+        <p>Ek naya bold teaser, flirt line pack aur private link har Friday raat seedha inbox mein.</p>
+        <form class="waitlist-form" id="waitlistForm">
+          <input type="email" id="waitlistEmail" placeholder="Enter your email address" required />
+          <button type="submit" class="btn btn-primary">Join Secret List</button>
+        </form>
+        <div id="waitlist-msg"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms (18+)</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p>© 2026 VELVET — Hot Didi, Sexy Lady &amp; Mubashshir. Strictly 18+ bold romance, flirting guides &amp; couple games. Zero explicit or pornographic media.</p>
+  </footer>
+
+  <script>
+    // Trio names (yahan se kabhi bhi naam ya role change kar sakte hain)
+    const OWNER_NAME = "Hot Didi";      // 1000048006.jpg
+    const MUSE_NAME  = "Sexy Lady";     // 1000048005.jpg
+    const MAN_NAME   = "Mubashshir";    // mubashshir.jpg
+    const MAN_ROLE   = "Sexy Man";
+
+    document.getElementById("heroOwnerName").textContent = OWNER_NAME;
+    document.getElementById("cardOwnerName").textContent = OWNER_NAME;
+    document.getElementById("heroMuseName").textContent  = MUSE_NAME;
+    document.getElementById("cardMuseName").textContent  = MUSE_NAME;
+    document.getElementById("heroManName").textContent   = MAN_NAME;
+    document.getElementById("cardManName").textContent   = MAN_NAME;
+    document.getElementById("heroManRole").textContent   = MAN_ROLE;
+
+    // 6 Lookbook Gallery Items
+    const lookbookItems = [
+      {
+        src: "1000048006.jpg",
+        code: "01",
+        tag: "Owner · Live",
+        gold: true,
+        title: `${OWNER_NAME} — Golden Hour`,
+        desc: "VELVET ki Founder & main face. Signature calm gaze, warm glow aur unfiltered confidence.",
+        blurred: false
+      },
+      {
+        src: "1000048005.jpg",
+        code: "02",
+        tag: "Muse · Live",
+        gold: false,
+        title: `${MUSE_NAME} — Soft Tease`,
+        desc: "VELVET ki featured co-host. After-hours editorial vibe, playful smile aur bold late-night energy.",
+        blurred: false
+      },
+      {
+        src: "mubashshir.jpg",
+        code: "03",
+        tag: `${MAN_ROLE} · Upload`,
+        gold: true,
+        title: `${MAN_NAME} — ${MAN_ROLE}`,
+        desc: `Is slot par aapki photo show hogi — GitHub repo ke main folder mein 'mubashshir.jpg' naam se upload kar dein.`,
+        blurred: false
+      },
+      {
+        src: "look4.jpg",
+        code: "04",
+        tag: "Upload Slot",
+        gold: false,
+        title: "Red Velvet Studio Set",
+        desc: "Is card par photo lagane ke liye repo mein 'look4.jpg' naam se licensed image upload karein.",
+        blurred: false
+      },
+      {
+        src: "look5.jpg",
+        code: "05",
+        tag: "VIP Blur",
+        gold: true,
+        title: "After-Hours Noir Edit",
+        desc: "VIP blurred preview slot — 'look5.jpg' upload karein. Card tap karke blur reveal test karein.",
+        blurred: true
+      },
+      {
+        src: "look6.jpg",
+        code: "06",
+        tag: "VIP Blur",
+        gold: true,
+        title: "Suite 404 Secret Drop",
+        desc: "Private Friday drop slot — 'look6.jpg' upload karein. Velvet Pass preview style.",
+        blurred: true
+      }
+    ];
+
+    // 3-Level Flirt & Bold Tease Deck (non-explicit)
+    const heatDeck = {
+      soft: [
+        '"Pata nahi tum mein kya aisa hai — normal baat bhi thodi interesting lagne lagti hai."',
+        '"Ek baat batao: hamesha itna dangerous smile rakhte ho ya sirf mujhe distract karne ke liye?"',
+        '"Chai pe milna bahut simple ho gaya… is baar late-evening drive par chalte hain, bina map ke."',
+        '"Tumhara reply late aata hai phir bhi ghussa nahi aata — clearly unfair advantage hai tumhare paas."'
+      ],
+      bold: [
+        '"Aaj raat phone silent par rakho… aur batao pehli baar mujhe dekhkar dimaag mein exact kya chala tha?"',
+        '"Itni innocent look rakhna illegal hona chahiye — especially jab baat double-meaning ho rahi ho."',
+        '"Main sweet talk par trust nahi karta/karti — agar himmat hai toh woh ek line bolo jo subah tak yaad rahe."',
+        '"Dare: Agle 60 seconds bina kuch bole sirf eye contact rakho — jo pehle smile karega woh haar jayega."',
+        '"Tumhari aawaaz mein ek weird problem hai — kaam par focus karne nahi deti."'
+      ],
+      midnight: [
+        '"Aaj neend aane ke chances zero hain — kamre ki khamoshi se zyada tumhara khayal distracting lag raha hai."',
+        '"Bina kuch bole bas paas aakar baitho… dekhte hain kitni der tak hum sirf baatein hi karte hain."',
+        '"Message mein half-story bhejna band karo — ya poora confess karo, ya aaj raat seedha milkar batao."',
+        '"Truth: Shareef dikhne ka drama kiska hai, aur raat 1 baje ke baad zyada naughty side kiska jaagta hai?"',
+        '"Tum jab dheere se mera naam lete ho na, saari good-behaviour wali planning wahin khatam ho jaati hai."',
+        '"Signal weak tha ya irada? Kyunki late-night drive par achanak lights dim aur gaana slow hona coincidence nahi hota."'
+      ]
+    };
+
+    const heatLabels = { soft: "Heat: 1/3", bold: "Heat: 2/3", midnight: "Heat: 3/3" };
+    const heatBarCount = { soft: 1, bold: 2, midnight: 3 };
+
+    // Polls
+    const polls = [
+      {
+        id: "p1",
+        q: "Raat 12 baje kya zyada turn-on hai?",
+        a: { label: "Slow whisper & eye contact", pct: 64 },
+        b: { label: "Cheeky teasing text war", pct: 36 }
+      },
+      {
+        id: "p2",
+        q: "Perfect bold date vibe?",
+        a: { label: "Rainy rooftop, locked gate", pct: 58 },
+        b: { label: "Midnight drive, empty road", pct: 42 }
+      },
+      {
+        id: "p3",
+        q: "Kis cheez se sabse tez chemistry banti hai?",
+        a: { label: "Unfiltered confident voice", pct: 53 },
+        b: { label: "Mystery & half-answered smiles", pct: 47 }
+      }
+    ];
+
+    // Content Library Cards
+    const stories = [
+      {
+        title: "Elevator Stop — Floor 14",
+        category: "Stories",
+        time: "7 min read",
+        vip: false,
+        excerpt: "Late-night return mein lift 4 minute ruki, aur khamosh khade do strangers ne rules tod diye...",
+        fullPreview: "Only the dim red panel glow stayed between them. 'Andhere se darr lagta hai?' she whispered softly. He stepped half a foot closer without breaking eye contact. 'Sirf is baat se ki ab mujhe pretend karna padega I didn't notice your perfume.'"
+      },
+      {
+        title: "Suite 404: Scented Black Card",
+        category: "Stories",
+        time: "10 min read",
+        vip: true,
+        excerpt: "Door ke neeche sarki envelope par gold ink mein sirf itna likha tha: '12:30 — akele aana...'",
+        fullPreview: "Cedarwood, dark rose aur ek cheeky hint. Inside the envelope: 'Usual boring smile mat lana. Bar close hone ke baad corridor ke end wale corner par milo — agar dare accept ho.'"
+      },
+      {
+        title: `${MAN_NAME}'s 15 Late-Night Texts`,
+        category: "Flirt",
+        time: "6 min guide",
+        vip: false,
+        excerpt: "'Kya kar rahe ho' chhodo — Sexy Man edition teasing replies jo instant curiosity aur tension badha dein.",
+        fullPreview: "Boring small talk attraction ko maar deti hai. Playful gap use karo: 'Tumse ek shameless sawaal poochna tha… par abhi mood change ho gaya, kal milkar poochunga.' Curiosity instantly spike hoti hai."
+      },
+      {
+        title: `${MUSE_NAME}'s Truth or Dare (60 Cards)`,
+        category: "Games",
+        time: "60 cards",
+        vip: true,
+        excerpt: "Three spicy levels — Warm-Up, Bold Tease, aur Midnight Confessions couples ke liye.",
+        fullPreview: "Zero cringe, high tension. Har round pehle playful honesty kholta hai, aur Level 3 cards midnight closeness aur unfiltered bold desires explore karwane ke liye banaye gaye hain."
+      },
+      {
+        title: "Dangerous Voice & 3-Second Pause",
+        category: "Flirt",
+        time: "8 min guide",
+        vip: true,
+        excerpt: `${OWNER_NAME} ka breakdown — kaise slow pacing aur steady gaze bina kuch bole sab kuch keh deti hai.`,
+        fullPreview: "Jaldi bolna nervousness dikhata hai. Answer dene se pehle 2–3 second silent smile aur slightly lower voice tone room ka poora atmosphere instantly bold bana deti hai."
+      },
+      {
+        title: "Midnight Rain — Voice Session 01",
+        category: "Audio",
+        time: "11 min audio",
+        vip: true,
+        excerpt: "Headphones lagaao — baarish ki aawaaz aur slow teasing storytelling monsoon late-night vibe ke liye.",
+        fullPreview: "VIP audio series ka teaser: soft rain ambience, warm minimal chords, aur close-mic calm storytelling jo late-night unwinding aur romantic mood setting ke liye curated hai."
+      },
+      {
+        title: "Last Dry Corner — Episode 02",
+        category: "Stories",
+        time: "9 min read",
+        vip: true,
+        excerpt: "Baarish tez ho gayi thi aur terrace ka door andar se click ho chuka tha...",
+        fullPreview: "Thunder rolled overhead while streetlights melted into the wet floor. She leaned back against the railing with a slow smirk. 'Ab bahane khatam ho gaye — tumhari turn hai.'"
+      },
+      {
+        title: "Couples' Weekend Dare Checklist",
+        category: "Games",
+        time: "24 dares",
+        vip: false,
+        excerpt: "Phone-free dinner, bold dress-code twist aur unexpected whisper challenges ek hi PDF pack mein.",
+        fullPreview: "Sample Dare #04: Dinner table par poori shaam bina direct naam liye sirf cheeky code-names aur eye signals se baat karo — jo rule todega, woh midnight round ka task choose karega."
+      }
+    ];
+
+    // Smart image loader (handles cached or missing images cleanly)
+    function attachSmartImg(img) {
+      const slot = img.closest("[data-img-slot]");
+      const onLoad = () => {
+        img.classList.add("loaded");
+        if (slot) slot.classList.add("has-photo");
+      };
+      const onErr = () => {
+        img.classList.add("hidden");
+        if (slot) slot.classList.add("no-photo");
+      };
+      img.addEventListener("load", onLoad);
+      img.addEventListener("error", onErr);
+      if (img.complete) {
+        if (img.naturalWidth > 0) onLoad();
+        else onErr();
+      }
+    }
+
+    // Render Gallery
+    const galleryGrid = document.getElementById("galleryGrid");
+    const galleryModal = document.getElementById("galleryModal");
+
+    lookbookItems.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "gallery-card" + (item.blurred ? " vip-blurred" : "");
+
+      const media = document.createElement("div");
+      media.className = "gallery-media";
+      media.setAttribute("data-img-slot", "");
+
+      const fallback = document.createElement("div");
+      fallback.className = "slot-fallback";
+      const circle = document.createElement("div");
+      circle.className = "slot-silhouette";
+      circle.textContent = item.code;
+      const small = document.createElement("small");
+      small.textContent = `Upload ${item.src}`;
+      fallback.append(circle, small);
+
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.title;
+      img.setAttribute("data-smart", "");
+
+      const badge = document.createElement("span");
+      badge.className = "gallery-badge" + (item.gold ? " gold" : "");
+      badge.textContent = item.tag;
+
+      const blurHint = document.createElement("div");
+      blurHint.className = "blur-hint";
+      const bhSpan = document.createElement("span");
+      bhSpan.textContent = "Tap to Peek";
+      blurHint.appendChild(bhSpan);
+
+      const overlay = document.createElement("div");
+      overlay.className = "gallery-overlay";
+      const h3 = document.createElement("h3");
+      h3.textContent = item.title;
+      const p = document.createElement("p");
+      p.textContent = item.blurred ? "VIP tease card · Tap to reveal" : "Tap to enlarge";
+      overlay.append(h3, p);
+
+      media.append(fallback, img, badge, blurHint, overlay);
+      card.appendChild(media);
+      galleryGrid.appendChild(card);
+
+      attachSmartImg(img);
+
+      card.addEventListener("click", () => {
+        if (item.blurred && media.classList.contains("has-photo") && !card.classList.contains("revealed")) {
+          card.classList.add("revealed");
+          p.textContent = "Tap again to enlarge";
+          return;
+        }
+        document.getElementById("lbBadge").textContent = item.tag;
+        document.getElementById("lbTitle").textContent = item.title;
+        document.getElementById("lbDesc").textContent = item.desc;
+        const lbImg = document.getElementById("lbImage");
+        if (media.classList.contains("has-photo")) {
+          lbImg.src = item.src;
+          lbImg.alt = item.title;
+          lbImg.style.display = "block";
+        } else {
+          lbImg.style.display = "none";
+        }
+        galleryModal.classList.add("open");
+      });
+    });
+
+    // Attach smart loader to Hero, Trio, and Age Gate backdrop images
+    document.querySelectorAll(".hero img[data-smart], #trio img[data-smart], .gate-bg img[data-smart]").forEach(attachSmartImg);
+
+    // Mood Switcher
+    document.getElementById("moodSwitcher").addEventListener("click", (e) => {
+      const btn = e.target.closest(".mood-btn");
+      if (!btn) return;
+      document.querySelectorAll(".mood-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.body.classList.remove("mood-crimson", "mood-rose", "mood-noir", "mood-natural");
+      document.body.classList.add(btn.dataset.mood);
+    });
+
+    // Heat Meter Flirt Generator
+    let activeLevel = "bold";
+    let lineIndex = 0;
+    const heatQuote = document.getElementById("heatQuote");
+    const heatLabel = document.getElementById("heatLabel");
+    const copyStatus = document.getElementById("copyStatus");
+
+    function updateHeatUI(fade = true) {
+      const list = heatDeck[activeLevel];
+      const text = list[lineIndex % list.length];
+      heatLabel.textContent = heatLabels[activeLevel];
+      document.querySelectorAll(".heat-bar").forEach((bar) => {
+        bar.classList.toggle("on", Number(bar.dataset.bar) <= heatBarCount[activeLevel]);
+      });
+      if (fade) {
+        heatQuote.style.opacity = "0";
+        setTimeout(() => {
+          heatQuote.textContent = text;
+          heatQuote.style.opacity = "1";
+        }, 160);
+      } else {
+        heatQuote.textContent = text;
+      }
+    }
+
+    document.getElementById("heatTabs").addEventListener("click", (e) => {
+      const tab = e.target.closest(".heat-tab");
+      if (!tab) return;
+      document.querySelectorAll(".heat-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      activeLevel = tab.dataset.level;
+      lineIndex = 0;
+      copyStatus.textContent = "Tap Copy & drop it in their DMs.";
+      updateHeatUI(true);
+    });
+
+    document.getElementById("nextHeatBtn").addEventListener("click", () => {
+      lineIndex = (lineIndex + 1) % heatDeck[activeLevel].length;
+      copyStatus.textContent = "Tap Copy & drop it in their DMs.";
+      updateHeatUI(true);
+    });
+
+    document.getElementById("copyHeatBtn").addEventListener("click", async () => {
+      const raw = heatQuote.textContent.replace(/^"|"$/g, "");
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(raw);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = raw;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        copyStatus.textContent = "Copied! ✓ Ab DM mein bhej do.";
+      } catch (_) {
+        copyStatus.textContent = "Auto-copy blocked — line select karke copy karein.";
+      }
+    });
+
+    updateHeatUI(false);
+
+    // Render Midnight Polls
+    const pollGrid = document.getElementById("pollGrid");
+    polls.forEach((poll) => {
+      const card = document.createElement("div");
+      card.className = "poll-card";
+      const h3 = document.createElement("h3");
+      h3.textContent = poll.q;
+      card.appendChild(h3);
+
+      const mkOpt = (choice) => {
+        const btn = document.createElement("button");
+        btn.className = "poll-opt";
+        const fill = document.createElement("div");
+        fill.className = "poll-fill";
+        const lbl = document.createElement("span");
+        lbl.textContent = choice.label;
+        const pct = document.createElement("span");
+        pct.className = "poll-pct";
+        pct.textContent = "";
+        btn.append(fill, lbl, pct);
+        return { btn, fill, pct, data: choice };
+      };
+
+      const optA = mkOpt(poll.a);
+      const optB = mkOpt(poll.b);
+
+      const reveal = (selected) => {
+        optA.btn.classList.toggle("selected", selected === optA);
+        optB.btn.classList.toggle("selected", selected === optB);
+        optA.fill.style.width = `${optA.data.pct}%`;
+        optB.fill.style.width = `${optB.data.pct}%`;
+        optA.pct.textContent = `${optA.data.pct}%`;
+        optB.pct.textContent = `${optB.data.pct}%`;
+      };
+
+      optA.btn.addEventListener("click", () => reveal(optA));
+      optB.btn.addEventListener("click", () => reveal(optB));
+
+      card.append(optA.btn, optB.btn);
+      pollGrid.appendChild(card);
+    });
+
+    // Story Cards & Filter
+    const grid = document.getElementById("cardGrid");
+    const readerModal = document.getElementById("readerModal");
+    const planModal = document.getElementById("planModal");
+    const ageGate = document.getElementById("ageGate");
+
+    function renderCards(filter = "all") {
+      grid.innerHTML = "";
+      const list = stories.filter((item) => {
+        if (filter === "all") return true;
+        if (filter === "VIP") return item.vip;
+        return item.category === filter;
+      });
+
+      list.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+        const cat = document.createElement("span");
+        cat.textContent = item.category;
+        const tag = document.createElement("span");
+        tag.textContent = item.vip ? "VIP" : "Free";
+        if (item.vip) tag.className = "vip-tag";
+        top.append(cat, tag);
+
+        const body = document.createElement("div");
+        const h3 = document.createElement("h3");
+        h3.textContent = item.title;
+        const p = document.createElement("p");
+        p.textContent = item.excerpt;
+        body.append(top, h3, p);
+
+        const meta = document.createElement("div");
+        meta.className = "card-meta";
+        const time = document.createElement("span");
+        time.textContent = item.time;
+        const btn = document.createElement("button");
+        btn.className = "btn btn-outline btn-sm";
+        btn.textContent = "Read Teaser";
+        btn.addEventListener("click", () => {
+          document.getElementById("readerCategory").textContent = item.vip
+            ? `${item.category} · VIP Teaser`
+            : `${item.category} · Free Preview`;
+          document.getElementById("readerTime").textContent = item.time;
+          document.getElementById("readerTitle").textContent = item.title;
+          document.getElementById("readerBody").textContent = item.fullPreview;
+          readerModal.classList.add("open");
+        });
+        meta.append(time, btn);
+
+        card.append(body, meta);
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCards(btn.dataset.filter);
+    });
+
+    // Modals close logic
+    document.getElementById("closeLbBtn").addEventListener("click", () => galleryModal.classList.remove("open"));
+    document.getElementById("lbUnlockBtn").addEventListener("click", () => galleryModal.classList.remove("open"));
+    document.getElementById("closeReaderBtn").addEventListener("click", () => readerModal.classList.remove("open"));
+    document.getElementById("unlockFullBtn").addEventListener("click", () => readerModal.classList.remove("open"));
+
+    document.querySelectorAll(".plan-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("planTitle").textContent = btn.dataset.plan;
+        planModal.classList.add("open");
+      });
+    });
+
+    document.getElementById("closePlanBtn").addEventListener("click", () => planModal.classList.remove("open"));
+    document.getElementById("confirmPlanBtn").addEventListener("click", () => {
+      planModal.classList.remove("open");
+      document.getElementById("waitlist").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("waitlistEmail").focus();
+    });
+
+    [galleryModal, readerModal, planModal].forEach((m) => {
+      m.addEventListener("click", (e) => {
+        if (e.target === m) m.classList.remove("open");
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        galleryModal.classList.remove("open");
+        readerModal.classList.remove("open");
+        planModal.classList.remove("open");
+      }
+    });
+
+    // Waitlist form (demo)
+    document.getElementById("waitlistForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("waitlistEmail").value.trim();
+      const msg = document.getElementById("waitlist-msg");
+      if (!email || !email.includes("@")) {
+        msg.textContent = "Please enter a valid email address.";
+        return;
+      }
+      msg.textContent = `Done! ${email} ko Friday secret drop list mein add kar diya gaya hai (demo).`;
+      e.target.reset();
+    });
+
+    // 18+ Age Gate
+    let ageAccepted = false;
+    try {
+      ageAccepted = localStorage.getItem("velvet_age_ok") === "true";
+    } catch (_) {}
+
+    if (!ageAccepted) {
+      ageGate.classList.add("open");
+    }
+
+    document.getElementById("ageEnterBtn").addEventListener("click", () => {
+      try { localStorage.setItem("velvet_age_ok", "true"); } catch (_) {}
+      ageGate.classList.remove("open");
+    });
+
+    document.getElementById("ageLeaveBtn").addEventListener("click", () => {
+      window.location.href = "https://www.google.com";
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
